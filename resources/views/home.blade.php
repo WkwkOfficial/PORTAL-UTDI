@@ -1,73 +1,18 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html class="dark scroll-smooth" lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Mahasiswa UTDI</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' transform='translate(4,4)'%3E%3Cpath d='M22 10v6M2 10l10-5 10 5-10 5z'/%3E%3Cpath d='M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5'/%3E%3C/g%3E%3C/svg%3E" />
-  <meta name="description" content="Portal terpadu layanan mahasiswa Universitas Teknologi Digital Indonesia (UTDI): Akademik, Perpustakaan, dan UPT Lab & Sertifikasi." />
-
-  <!-- Google Fonts: Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            academic: {
-              50: '#EFF6FF',
-              100: '#DBEAFE',
-              200: '#BFDBFE',
-              300: '#93C5FD',
-              400: '#60A5FA',
-              500: '#3B82F6',
-              600: '#2563EB',
-              700: '#1D4ED8',
-              800: '#1E3A8A',
-              900: '#0F294A',
-              950: '#091A32',
-            },
-          },
-          boxShadow: {
-            card: '0 1px 3px 0 rgba(15, 41, 74, 0.06), 0 1px 2px -1px rgba(15, 41, 74, 0.04)',
-            'card-hover': '0 12px 28px -8px rgba(29, 78, 216, 0.14), 0 4px 10px -4px rgba(15, 41, 74, 0.06)',
-            floating: '0 20px 40px -15px rgba(15, 41, 74, 0.16)',
-          },
-        },
-      },
-    };
-  </script>
+  @include('partials.vibrant-head', [
+    'title' => 'Portal Layanan Mahasiswa UTDI',
+    'description' => 'Portal terpadu layanan mahasiswa Universitas Teknologi Digital Indonesia (UTDI): Akademik, Perpustakaan, dan UPT Lab & Sertifikasi.',
+  ])
 
   <style>
-    .hero-grid-pattern {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 36px 36px;
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
     mark.search-highlight {
       background-color: #FEF08A;
-      color: #0F294A;
-      padding: 0 2px;
-      border-radius: 3px;
-      font-weight: 600;
+      color: #0b1326;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
     }
 
     @keyframes fadeSlideUp {
@@ -82,252 +27,486 @@
     }
 
     .animate-card-in {
-      animation: fadeSlideUp 0.22s ease-out both;
+      animation: fadeSlideUp 0.24s ease-out both;
+    }
+
+    .card-flash-ring {
+      box-shadow: 0 0 0 3px rgba(255, 185, 95, 0.85), 0 18px 42px rgba(255, 185, 95, 0.22);
     }
   </style>
 </head>
-<body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased selection:bg-academic-200 selection:text-academic-900 flex flex-col">
+<body class="min-h-screen bg-surface font-sans text-on-surface antialiased selection:bg-tertiary selection:text-on-tertiary flex flex-col">
 
-  <!-- Top Navigation Bar -->
-  <header class=" border-b border-academic-800/30 bg-academic-950/95 text-white backdrop-blur-md">
-    <div class="flex w-full items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-academic-500 to-academic-700 shadow-md ring-1 ring-white/20 transition-transform group-hover:scale-105">
-          <!-- Academic Crest / Digital Campus SVG -->
-          <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <div class="flex items-center gap-2">
-            <span class="text-sm font-extrabold tracking-wide text-white sm:text-base">PORTAL UTDI</span>
-            <span class="hidden rounded-full bg-academic-500/25 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-academic-200 ring-1 ring-academic-400/30 sm:inline-block">Mahasiswa</span>
-          </div>
-          <p class="text-[11px] text-academic-200/80 sm:text-xs">Universitas Teknologi Digital Indonesia</p>
-        </div>
+  <!-- Fixed Glassmorphism Top Navbar (Vibrant Edition) -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-outline-variant/20 bg-surface/90 backdrop-blur-xl shadow-[0_1px_12px_rgba(0,0,0,0.35)]">
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <!-- Brand Identity -->
+      <a href="#top" data-nav-key="beranda" class="group flex shrink-0 items-center gap-2.5 py-1 transition-opacity hover:opacity-95" aria-label="Beranda Portal UTDI">
+        @include('partials.utdi-brand', [
+          'logoClass' => 'h-10 w-10 sm:h-11 sm:w-11',
+          'logoExtraClass' => 'transition-transform group-hover:scale-105',
+          'wordmarkClass' => 'h-6 sm:h-7',
+        ])
       </a>
 
-      <nav class="ml-auto hidden items-center gap-1 md:flex" aria-label="Navigasi Utama">
-        <a href="#layanan" class="rounded-lg px-3 py-1.5 text-sm font-medium text-academic-100 transition hover:bg-white/10 hover:text-white">Daftar Layanan</a>
-        <button type="button" id="navToeflShortcut" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-amber-200 transition hover:bg-amber-400/15 hover:text-amber-100">
-          <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+      <!-- Center Capsule Nav -->
+      <nav id="desktopPrimaryNav" class="hidden items-center gap-0.5 rounded-full border border-outline-variant/20 bg-surface-container-low p-1.5 lg:flex xl:gap-1" aria-label="Navigasi Utama">
+        <a href="#top" data-nav-key="beranda" class="nav-pill rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-on-primary transition-all xl:px-4 xl:text-sm">Beranda</a>
+        @if ($announcements->isNotEmpty())
+          <a href="#papan-pengumuman" data-nav-key="pengumuman" class="nav-pill rounded-full px-3 py-1.5 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface xl:px-4 xl:text-sm">Pengumuman</a>
+        @endif
+        <a href="#layanan-populer" data-nav-key="pintasan" class="nav-pill rounded-full px-3 py-1.5 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface xl:px-4 xl:text-sm">Pintasan</a>
+        <a href="#layanan" data-nav-key="direktori" class="nav-pill rounded-full px-3 py-1.5 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface xl:px-4 xl:text-sm">Direktori</a>
+        <button type="button" id="navToeflShortcut" data-nav-key="toefl" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-tertiary transition-all hover:bg-tertiary/15 hover:text-tertiary-fixed xl:gap-2 xl:px-4 xl:text-sm">
+          <span class="nav-toefl-dot h-2 w-2 rounded-full bg-tertiary"></span>
           TOEFL &amp; Sertifikasi
         </button>
-        <a href="#kontak-resmi" class="rounded-lg px-3 py-1.5 text-sm font-medium text-academic-100 transition hover:bg-white/10 hover:text-white">Kontak Resmi</a>
+        <a href="#kontak-resmi" data-nav-key="kontak" class="nav-pill rounded-full px-3 py-1.5 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface xl:px-4 xl:text-sm">Kontak Resmi</a>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <!-- Right Actions -->
+      <div class="flex shrink-0 items-center gap-2">
         <button
           type="button"
           id="focusSearchBtn"
-          class="inline-flex items-center gap-2 rounded-xl bg-white/10 px-3 py-1.5 text-xs font-medium text-academic-100 ring-1 ring-white/15 transition hover:bg-white/20 hover:text-white"
+          class="inline-flex items-center gap-2 rounded-full border border-outline-variant/25 bg-surface-container-low px-3.5 py-2 text-xs font-semibold text-on-surface-variant transition hover:border-primary/40 hover:bg-surface-container-high hover:text-on-surface sm:text-sm"
           title="Cari layanan (tekan /)"
         >
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
+          <span class="material-symbols-outlined text-[18px] text-tertiary">search</span>
           <span class="hidden sm:inline">Cari</span>
-          <kbd class="hidden rounded bg-white/15 px-1.5 py-0.5 font-mono text-[10px] text-white/90 sm:inline">/</kbd>
+          <kbd class="hidden rounded-md bg-surface-container-highest px-1.5 py-0.5 font-mono text-[10px] font-bold text-primary sm:inline-block">/</kbd>
         </button>
-        <a href="#kontak-resmi" class="inline-flex items-center gap-1.5 rounded-xl bg-academic-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-academic-500 sm:text-sm">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-          </svg>
-          <span class="hidden sm:inline">Bantuan</span>
-        </a>
+
+        @auth
+          <a
+            href="{{ route('admin.services.index') }}"
+            class="inline-flex items-center gap-1.5 rounded-full bg-tertiary px-4 py-2 text-xs font-bold text-on-tertiary shadow-[0_2px_14px_rgba(255,185,95,0.25)] transition-all hover:bg-tertiary-fixed hover:text-on-tertiary-fixed sm:text-sm"
+          >
+            <span class="material-symbols-outlined text-[17px]">dashboard</span>
+            <span>Dashboard Admin</span>
+          </a>
+        @else
+          <a
+            href="{{ route('login') }}"
+            class="inline-flex items-center gap-1.5 rounded-full bg-tertiary px-4 py-2 text-xs font-bold text-on-tertiary shadow-[0_2px_14px_rgba(255,185,95,0.25)] transition-all hover:bg-tertiary-fixed hover:text-on-tertiary-fixed sm:text-sm"
+          >
+            <span class="material-symbols-outlined text-[17px]">lock</span>
+            <span>Login Admin</span>
+          </a>
+        @endauth
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="top" class="relative overflow-hidden bg-gradient-to-br from-academic-950 via-academic-900 to-academic-700 pb-24 pt-10 text-white sm:pb-28 sm:pt-14">
-    <div class="hero-grid-pattern pointer-events-none absolute inset-0"></div>
-    <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-academic-500/20 blur-3xl"></div>
-    <div class="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-sky-400/15 blur-3xl"></div>
-
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-3xl text-center">
-        <div class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-academic-100 ring-1 ring-white/20 backdrop-blur-sm">
-          <span class="inline-block h-2 w-2 rounded-full bg-sky-400"></span>
-          Portal Layanan Terpadu Mahasiswa Kampus UTDI
+  <main class="w-full flex-1 pt-20">
+    <!-- 1. PAPAN PENGUMUMAN AKTIF (Hanya tampil jika ada pengumuman aktif di DB) -->
+    @if ($announcements->isNotEmpty())
+      @php
+        $latestAnnouncement = $announcements->first();
+      @endphp
+      <section class="w-full border-b border-outline-variant/20 bg-surface-container-low px-4 py-3.5 sm:px-8" id="papan-pengumuman">
+        <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 md:flex-row md:items-center">
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-tertiary px-3 py-1 text-xs font-bold uppercase tracking-wider text-on-tertiary shadow-sm">
+              <span class="material-symbols-outlined animate-pulse text-[16px]">campaign</span>
+              Pengumuman
+            </span>
+            <p class="text-sm font-medium text-on-surface">
+              <strong class="font-bold text-white">{{ $latestAnnouncement->title }}</strong>
+              @if ($latestAnnouncement->content)
+                <span class="text-on-surface-variant"> — {{ $latestAnnouncement->content }}</span>
+              @endif
+            </p>
+            @if ($latestAnnouncement->published_at)
+              <span class="rounded-full bg-surface-container-high px-2.5 py-0.5 text-xs font-semibold text-primary">
+                {{ $latestAnnouncement->published_at->format('d M Y') }}
+              </span>
+            @endif
+            @if ($announcements->count() > 1)
+              <span class="rounded-full bg-secondary-container/40 px-2.5 py-0.5 text-xs font-semibold text-secondary">
+                +{{ $announcements->count() - 1 }} info lainnya
+              </span>
+            @endif
+          </div>
+          <div class="flex shrink-0 items-center gap-3 self-end md:self-center">
+            <a href="#layanan" class="inline-flex items-center gap-1 text-xs font-semibold text-tertiary underline transition-colors hover:text-tertiary-fixed">
+              Lihat Layanan
+              <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </a>
+            <button
+              type="button"
+              onclick="document.getElementById('papan-pengumuman').style.display='none'"
+              class="rounded-full p-1 text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
+              title="Tutup Pengumuman"
+              aria-label="Tutup Pengumuman"
+            >
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
         </div>
+      </section>
+    @endif
 
-        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Pusat Tautan &amp; Layanan
-          <span class="bg-gradient-to-r from-sky-300 to-academic-200 bg-clip-text text-transparent">Mahasiswa UTDI</span>
+    <!-- 2. HERO SECTION (Vibrant Edition + Capsule Search Bar) -->
+    <section id="top" class="relative w-full overflow-hidden px-4 pb-12 pt-10 sm:px-8 sm:pt-14 lg:pb-16 lg:pt-16">
+      <div class="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-primary/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -right-24 top-1/4 h-[420px] w-[420px] rounded-full bg-tertiary/10 blur-3xl"></div>
+
+      <div class="relative z-10 mx-auto flex max-w-7xl flex-col items-center text-center">
+        <!-- Headline -->
+        <h1 class="max-w-4xl font-display text-3xl font-extrabold leading-tight tracking-tight text-on-surface sm:text-5xl lg:text-[52px]">
+          Pusat Tautan &amp; Layanan Mahasiswa Dalam
+          <span class="italic text-tertiary">Satu Pintu</span>.
         </h1>
 
-        <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-academic-100/90 sm:text-base">
-          Akses cepat seluruh tautan resmi akademik, jadwal kuliah &amp; praktikum, perpustakaan &amp; unggah laporan, hingga layanan UPT Lab &amp; sertifikasi dalam satu halaman.
+        <p class="mt-5 mb-9 max-w-2xl text-sm leading-relaxed text-on-surface-variant sm:text-base lg:text-lg">
+          Akses cepat seluruh tautan resmi akademik, jadwal kuliah &amp; praktikum, perpustakaan &amp; unggah laporan, hingga layanan UPT Lab &amp; sertifikasi UTDI.
         </p>
-      </div>
-    </div>
-  </section>
 
-  <!-- Floating Search & Category Filter Bar -->
-  <section id="layanan" class="relative z-20 -mt-16 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-floating sm:p-6">
-      <div class="flex flex-col gap-4">
-        <!-- Search Input Row -->
-        <div class="relative">
-          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-academic-600">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-          </div>
-          <input
-            type="search"
-            id="searchInput"
-            autocomplete="off"
-            placeholder="Cari layanan instan...   misal: Jadwal, TOEFL, PKL, Yudisium, PDDikti, Eprints, Cuti"
-            aria-label="Cari layanan mahasiswa UTDI"
-            class="w-full rounded-xl border border-slate-200 bg-slate-50/80 py-3.5 pl-12 pr-24 text-sm text-slate-800 placeholder-slate-400 transition focus:border-academic-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-academic-500/15 sm:text-base"
-          />
-          <div class="absolute inset-y-0 right-0 flex items-center gap-1.5 pr-3">
+        <!-- Capsule Search Bar -->
+        <div class="flex w-full max-w-3xl flex-col items-center gap-2 rounded-3xl border border-outline-variant/25 bg-surface-container-high/90 p-2.5 shadow-vibrant-glow backdrop-blur-xl transition-all focus-within:border-tertiary/60 focus-within:ring-2 focus-within:ring-tertiary/50 sm:flex-row sm:rounded-full sm:p-3">
+          <div class="flex w-full items-center gap-3 px-3 sm:px-4">
+            <span class="material-symbols-outlined text-[24px] text-tertiary">search</span>
+            <input
+              type="search"
+              id="searchInput"
+              autocomplete="off"
+              placeholder="Cari layanan instan... misal: Jadwal, TOEFL, PKL, Yudisium, PDDikti, Eprints, Cuti"
+              aria-label="Cari layanan mahasiswa UTDI"
+              class="w-full bg-transparent text-sm text-on-surface placeholder:text-outline focus:outline-none sm:text-base"
+            />
             <button
               type="button"
               id="clearSearchBtn"
-              class="hidden items-center gap-1 rounded-lg bg-slate-200/80 px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:bg-slate-300 hover:text-slate-900"
+              class="hidden shrink-0 items-center gap-1 rounded-full bg-surface-container-highest px-2.5 py-1 text-xs font-semibold text-on-surface-variant transition hover:bg-outline-variant/40 hover:text-on-surface"
               aria-label="Hapus pencarian"
             >
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
-              Hapus
+              <span class="material-symbols-outlined text-[15px]">close</span>
+              <span>Hapus</span>
             </button>
-            <kbd class="hidden rounded-lg border border-slate-200 bg-white px-2 py-1 font-mono text-[11px] font-medium text-slate-400 sm:inline-block">/</kbd>
+            <kbd class="hidden rounded-lg border border-outline-variant/40 bg-surface-container px-2 py-0.5 font-mono text-[11px] font-semibold text-primary sm:inline-block">/</kbd>
           </div>
+
+          <button
+            type="button"
+            id="searchSubmitBtn"
+            class="flex w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-tertiary px-6 py-3 text-sm font-bold text-on-tertiary shadow-md transition-all hover:bg-tertiary-fixed sm:w-auto"
+          >
+            <span>Cari Layanan</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
         </div>
 
-        <!-- Category Filter Tabs + Quick Tags -->
-        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <!-- Category Filter Buttons -->
-          <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar lg:pb-0" role="tablist" aria-label="Filter kategori layanan">
+        <!-- Quick Search Interactive Pills -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+          <span class="mr-1 text-xs font-semibold uppercase tracking-wider text-outline">Populer:</span>
+          <button type="button" data-quick-search="Jadwal" class="quick-chip inline-flex items-center gap-1.5 rounded-full border border-outline-variant/20 bg-surface-container px-3.5 py-1.5 text-xs font-medium text-on-surface shadow-sm transition-all hover:border-tertiary/50 hover:bg-surface-container-highest">
+            <span class="h-1.5 w-1.5 rounded-full bg-tertiary"></span>
+            Jadwal
+          </button>
+          <button type="button" data-quick-search="TOEFL" class="quick-chip inline-flex items-center gap-1.5 rounded-full border border-outline-variant/20 bg-surface-container px-3.5 py-1.5 text-xs font-medium text-on-surface shadow-sm transition-all hover:border-tertiary/50 hover:bg-surface-container-highest">
+            <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+            TOEFL &amp; Sertifikasi
+          </button>
+          <button type="button" data-quick-search="Laporan" class="quick-chip inline-flex items-center gap-1.5 rounded-full border border-outline-variant/20 bg-surface-container px-3.5 py-1.5 text-xs font-medium text-on-surface shadow-sm transition-all hover:border-tertiary/50 hover:bg-surface-container-highest">
+            <span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>
+            Laporan PKL/PBL/PjBL
+          </button>
+          <button type="button" data-quick-search="Yudisium" class="quick-chip inline-flex items-center gap-1.5 rounded-full border border-outline-variant/20 bg-surface-container px-3.5 py-1.5 text-xs font-medium text-on-surface shadow-sm transition-all hover:border-tertiary/50 hover:bg-surface-container-highest">
+            <span class="h-1.5 w-1.5 rounded-full bg-tertiary"></span>
+            Yudisium
+          </button>
+          <button type="button" data-quick-search="PDDikti" class="quick-chip inline-flex items-center gap-1.5 rounded-full border border-outline-variant/20 bg-surface-container px-3.5 py-1.5 text-xs font-medium text-on-surface shadow-sm transition-all hover:border-tertiary/50 hover:bg-surface-container-highest">
+            <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+            PDDikti
+          </button>
+          <button type="button" data-quick-search="Perpus" class="quick-chip inline-flex items-center gap-1.5 rounded-full border border-outline-variant/20 bg-surface-container px-3.5 py-1.5 text-xs font-medium text-on-surface shadow-sm transition-all hover:border-tertiary/50 hover:bg-surface-container-highest">
+            <span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>
+            Perpustakaan
+          </button>
+          <button type="button" data-quick-search="Cuti" class="quick-chip inline-flex items-center gap-1.5 rounded-full border border-outline-variant/20 bg-surface-container px-3.5 py-1.5 text-xs font-medium text-on-surface shadow-sm transition-all hover:border-tertiary/50 hover:bg-surface-container-highest">
+            <span class="h-1.5 w-1.5 rounded-full bg-tertiary"></span>
+            Cuti / Undur Diri
+          </button>
+        </div>
+
+        <!-- Mobile Quick Nav Pills (visible < lg) -->
+        <div id="mobilePrimaryNav" class="mt-6 flex w-full items-center justify-center gap-2 overflow-x-auto pb-1 no-scrollbar lg:hidden">
+          <a href="#layanan-populer" data-mobile-nav-key="pintasan" class="mobile-nav-pill shrink-0 rounded-full border border-outline-variant/25 bg-surface-container-low px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant transition-all">Pintasan</a>
+          <a href="#layanan" data-mobile-nav-key="direktori" class="mobile-nav-pill shrink-0 rounded-full border border-outline-variant/25 bg-surface-container-low px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant transition-all">Direktori</a>
+          <button type="button" id="mobileToeflShortcut" data-mobile-nav-key="toefl" class="mobile-nav-pill shrink-0 rounded-full border border-tertiary/40 bg-tertiary/10 px-3.5 py-1.5 text-xs font-semibold text-tertiary transition-all">TOEFL &amp; Sertifikasi</button>
+          <a href="#kontak-resmi" data-mobile-nav-key="kontak" class="mobile-nav-pill shrink-0 rounded-full border border-outline-variant/25 bg-surface-container-low px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant transition-all">Kontak Resmi</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PINTASAN POPULER (4 Vibrant Bento Cards — Dinamis dari Data Layanan Portal) -->
+    <section id="layanan-populer" class="w-full scroll-mt-24 px-4 py-8 sm:px-8 lg:py-10">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-outline-variant/20 bg-surface-container-low px-3.5 py-1">
+              <span class="h-2 w-2 animate-pulse rounded-full bg-tertiary"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-tertiary">Pintasan Populer</span>
+              <span class="text-xs text-on-surface-variant">— Akses Cepat Unit Kampus</span>
+            </div>
+            <h2 class="font-headline text-2xl font-bold tracking-tight text-on-surface sm:text-4xl">
+              Layanan Prioritas Mahasiswa
+            </h2>
+          </div>
+          <p class="max-w-sm text-sm text-on-surface-variant">
+            Pilih pintasan di bawah ini untuk langsung melompat ke kelompok tautan layanan terkait di direktori portal.
+          </p>
+        </div>
+
+        <!-- Bento Cards rendered dynamically from SERVICE_CARDS -->
+        <div id="bentoGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <!-- 4. DIREKTORI LENGKAP LAYANAN MAHASISWA -->
+    <section id="layanan" class="w-full scroll-mt-24 px-4 py-12 sm:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mx-auto mb-9 max-w-2xl text-center">
+          <span class="mb-3 inline-block rounded-full border border-outline-variant/20 bg-surface-container px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-primary">
+            Katalog Layanan Digital
+          </span>
+          <h2 class="font-headline text-2xl font-bold tracking-tight text-on-surface sm:text-4xl">
+            Direktori Lengkap Layanan Mahasiswa
+          </h2>
+          <p class="mt-2.5 text-sm text-on-surface-variant sm:text-base">
+            Pilih unit atau ketik kata kunci untuk menyaring seluruh formulir, jadwal, dokumen pedoman, dan portal resmi UTDI.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills + Result Counter -->
+        <div class="mb-8 flex flex-col items-center gap-3">
+          <div id="categoryFilters" class="flex w-full items-center justify-start gap-2 overflow-x-auto pb-2 no-scrollbar sm:justify-center" role="tablist" aria-label="Filter kategori layanan">
             <!-- Rendered by JS -->
           </div>
 
-          <!-- Live Result Counter -->
-          <div class="flex items-center justify-between gap-3 text-xs text-slate-500 sm:text-sm">
-            {{-- <p id="resultSummary" aria-live="polite" class="font-medium text-slate-600">
-              Menampilkan seluruh layanan
-            </p> --}}
+          <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-on-surface-variant sm:text-sm">
+            <p id="resultSummary" aria-live="polite" class="font-medium"></p>
             <button
               type="button"
               id="resetAllBtn"
-              class="hidden shrink-0 items-center gap-1 rounded-lg bg-academic-50 px-2.5 py-1 text-xs font-semibold text-academic-700 ring-1 ring-academic-200 transition hover:bg-academic-100"
+              class="hidden items-center gap-1.5 rounded-full border border-tertiary/40 bg-tertiary/15 px-3 py-1 text-xs font-bold text-tertiary transition hover:bg-tertiary hover:text-on-tertiary"
             >
+              <span class="material-symbols-outlined text-[14px]">restart_alt</span>
               Reset Filter
             </button>
           </div>
         </div>
 
-        <!-- Quick Search Chips -->
-        <div class="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3">
-          <span class="mr-1 text-xs font-medium text-slate-400">Populer:</span>
-          <button type="button" data-quick-search="Jadwal" class="quick-chip rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-academic-100 hover:text-academic-800">Jadwal</button>
-          <button type="button" data-quick-search="TOEFL" class="quick-chip rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-academic-100 hover:text-academic-800">TOEFL &amp; Sertifikasi</button>
-          <button type="button" data-quick-search="Laporan" class="quick-chip rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-academic-100 hover:text-academic-800">Laporan PKL/PBL/PjBL</button>
-          <button type="button" data-quick-search="Yudisium" class="quick-chip rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-academic-100 hover:text-academic-800">Yudisium</button>
-          <button type="button" data-quick-search="PDDikti" class="quick-chip rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-academic-100 hover:text-academic-800">PDDikti</button>
-          <button type="button" data-quick-search="Perpus" class="quick-chip rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-academic-100 hover:text-academic-800">Perpustakaan</button>
-          <button type="button" data-quick-search="Cuti" class="quick-chip rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-academic-100 hover:text-academic-800">Cuti / Undur Diri</button>
+        <!-- Dynamic Sections & Service Cards Rendered Here -->
+        <div id="servicesContainer" class="space-y-12"></div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="mt-6 hidden rounded-3xl border border-dashed border-outline-variant/50 bg-surface-container-low px-6 py-16 text-center shadow-vibrant-card">
+          <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-surface-container-highest text-tertiary">
+            <span class="material-symbols-outlined text-[34px]">search_off</span>
+          </div>
+          <h3 class="font-headline text-xl font-bold text-on-surface">Layanan tidak ditemukan</h3>
+          <p class="mx-auto mt-2 max-w-md text-sm text-on-surface-variant">
+            Tidak ada tautan yang cocok dengan kata kunci <span id="emptyQueryText" class="font-semibold text-tertiary"></span> pada kategori terpilih.
+          </p>
+          <button
+            type="button"
+            id="emptyResetBtn"
+            class="mt-5 inline-flex items-center gap-2 rounded-full bg-tertiary px-5 py-2.5 text-sm font-bold text-on-tertiary shadow-md transition hover:bg-tertiary-fixed"
+          >
+            <span class="material-symbols-outlined text-[18px]">refresh</span>
+            Tampilkan Semua Layanan
+          </button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Main Services Container -->
-  <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-    <!-- Dynamic Sections & Service Cards Rendered Here -->
-    <div id="servicesContainer" class="space-y-10"></div>
+    <!-- 5. TANYA JAWAB LAYANAN (Accordion Vibrant Edition) -->
+    <section id="faq-section" class="w-full scroll-mt-24 px-4 py-10 sm:px-8">
+      <div class="mx-auto max-w-4xl">
+        <div class="mb-9 text-center">
+          <span class="mb-3 inline-block rounded-full border border-outline-variant/20 bg-surface-container-high px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-tertiary">
+            Tanya Jawab Layanan
+          </span>
+          <h2 class="font-headline text-2xl font-bold tracking-tight text-on-surface sm:text-4xl">
+            Pertanyaan Seputar Portal UTDI
+          </h2>
+          <p class="mt-2 text-sm text-on-surface-variant sm:text-base">
+            Panduan cepat mengatasi kendala akses formulir, pencarian jadwal, dan pengurusan berkas unit kampus.
+          </p>
+        </div>
 
-    <!-- Empty Search State -->
-    <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center shadow-card">
-      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-academic-50 text-academic-600">
-        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.3-4.3" />
-          <path d="M8 11h6" />
-        </svg>
+        <div class="space-y-4">
+          <div class="faq-item overflow-hidden rounded-2xl border border-outline-variant/20 bg-surface-container transition-all duration-300">
+            <button type="button" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-headline text-base font-semibold text-on-surface transition-colors hover:text-tertiary sm:text-lg" onclick="toggleFaq(this)">
+              <span>Mengapa muncul pesan "Anda memerlukan izin" saat membuka beberapa Google Form?</span>
+              <span class="material-symbols-outlined faq-icon rotate-180 text-tertiary transition-transform duration-300">expand_more</span>
+            </button>
+            <div class="faq-content block border-t border-outline-variant/20 px-6 pb-6 pt-3 text-sm leading-relaxed text-on-surface-variant sm:text-base">
+              Formulir dengan label <strong class="text-tertiary">Wajib Akun Student</strong> hanya dapat diakses menggunakan akun email resmi mahasiswa (<code class="rounded bg-surface-container-high px-2 py-0.5 font-mono text-xs text-primary">@students.utdi.ac.id</code>). Pastikan Anda login atau beralih ke akun student di browser terlebih dahulu sebelum membuka tautan.
+            </div>
+          </div>
+
+          <div class="faq-item overflow-hidden rounded-2xl border border-outline-variant/20 bg-surface-container transition-all duration-300">
+            <button type="button" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-headline text-base font-semibold text-on-surface transition-colors hover:text-tertiary sm:text-lg" onclick="toggleFaq(this)">
+              <span>Di mana saya bisa melihat jadwal kuliah dan jadwal praktikum terbaru?</span>
+              <span class="material-symbols-outlined faq-icon text-outline transition-transform duration-300">expand_more</span>
+            </button>
+            <div class="faq-content hidden border-t border-outline-variant/20 px-6 pb-6 pt-3 text-sm leading-relaxed text-on-surface-variant sm:text-base">
+              Jadwal kuliah aktif tersedia pada kategori <strong>Akademik</strong> di kartu <em>Jadwal Kuliah &amp; Akreditasi</em>, sedangkan jadwal praktikum laboratorium tersedia pada kategori <strong>UPT Lab &amp; Sertifikasi</strong> di kartu <em>Info, Jadwal Praktikum &amp; Sertifikasi</em>. Anda juga bisa menekan tombol <kbd class="rounded bg-surface-container-high px-1.5 py-0.5 font-mono text-xs text-primary">/</kbd> lalu mengetik <strong>Jadwal</strong>.
+            </div>
+          </div>
+
+          <div class="faq-item overflow-hidden rounded-2xl border border-outline-variant/20 bg-surface-container transition-all duration-300">
+            <button type="button" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-headline text-base font-semibold text-on-surface transition-colors hover:text-tertiary sm:text-lg" onclick="toggleFaq(this)">
+              <span>Bagaimana cara mendaftar Tes TOEFL Like atau mengajukan pengesahan sertifikat?</span>
+              <span class="material-symbols-outlined faq-icon text-outline transition-transform duration-300">expand_more</span>
+            </button>
+            <div class="faq-content hidden border-t border-outline-variant/20 px-6 pb-6 pt-3 text-sm leading-relaxed text-on-surface-variant sm:text-base">
+              Klik menu <strong>TOEFL &amp; Sertifikasi</strong> di navigasi atas atau buka kartu <em>Formulir Tes TOEFL &amp; Sertifikasi</em>. Di dalamnya tersedia formulir pengesahan sertifikat untuk Yudisium, verifikasi tempat pelatihan untuk Tugas Akhir, dan pendaftaran Tes TOEFL Like (wajib menggunakan akun student UTDI).
+            </div>
+          </div>
+
+          <div class="faq-item overflow-hidden rounded-2xl border border-outline-variant/20 bg-surface-container transition-all duration-300">
+            <button type="button" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-headline text-base font-semibold text-on-surface transition-colors hover:text-tertiary sm:text-lg" onclick="toggleFaq(this)">
+              <span>Ke mana harus menghubungi jika ada kendala administrasi, lab, atau unggah laporan?</span>
+              <span class="material-symbols-outlined faq-icon text-outline transition-transform duration-300">expand_more</span>
+            </button>
+            <div class="faq-content hidden border-t border-outline-variant/20 px-6 pb-6 pt-3 text-sm leading-relaxed text-on-surface-variant sm:text-base">
+              Silakan hubungi unit terkait pada bagian <strong>Kontak Resmi UTDI</strong> di bawah: WhatsApp Akademik untuk urusan KRS/cuti/yudisium/PDDikti, WhatsApp atau Email UPT Lab untuk praktikum/TOEFL/sertifikat, dan Email atau Instagram Perpustakaan untuk katalog buku maupun unggah laporan TA/PKL/PBL/PjBL.
+            </div>
+          </div>
+        </div>
       </div>
-      <h2 class="mt-4 text-lg font-bold text-slate-900">Layanan tidak ditemukan</h2>
-      <p class="mx-auto mt-1.5 max-w-md text-sm text-slate-500">
-        Tidak ada tautan yang cocok dengan kata kunci <span id="emptyQueryText" class="font-semibold text-slate-700"></span> pada kategori terpilih.
-      </p>
-      <button
-        type="button"
-        id="emptyResetBtn"
-        class="mt-5 inline-flex items-center gap-2 rounded-xl bg-academic-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-academic-700"
-      >
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-          <path d="M3 3v5h5" />
-        </svg>
-        Tampilkan Semua Layanan
-      </button>
-    </div>
+    </section>
 
-    <!-- Official Help & Contact Cards Section -->
-    <section id="kontak-resmi" class="mt-14 scroll-mt-24">
-      <div class="overflow-hidden rounded-3xl border border-academic-200/80 bg-gradient-to-br from-academic-900 via-academic-800 to-academic-950 p-6 text-white shadow-floating sm:p-8 lg:p-10">
-        <div class="flex flex-col gap-4 border-b border-white/15 pb-6 ">
-          <div>
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-academic-500/25 px-3 py-1 text-xs font-semibold text-academic-100 ring-1 ring-white/20">
-              <svg class="h-3.5 w-3.5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-              Pusat Bantuan &amp; Layanan Resmi
-            </span>
-            <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              Kontak WhatsApp &amp; Email Resmi UTDI
-            </h2>
-            <p class="mt-1.5 max-w-2xl text-sm text-academic-100/85">
-              Mengalami kendala akses formulir, jadwal kuliah/praktikum, atau administrasi? <br/> Hubungi unit layanan resmi kampus berikut.
-            </p>
-          </div>
-          <div class="rounded-xl bg-amber-400/15 px-4 py-2.5 text-xs text-amber-100 ring-1 ring-amber-300/30">
-            <strong class="block text-amber-200">Catatan Penting !!!</strong>
-            Demi keamanan akun Anda, seluruh kontak layanan resmi UTDI tidak pernah meminta kata sandi (password), kode OTP, maupun kredensial akun Student Anda dengan alasan apa pun. Waspadai segala bentuk penipuan yang mengatasnamakan pihak kampus.
+    <!-- 6. HELPDESK CALLOUT BANNER & KONTAK RESMI UTDI -->
+    <section id="kontak-resmi" class="mb-8 w-full scroll-mt-24 px-4 py-12 sm:px-8">
+      <div class="mx-auto max-w-7xl space-y-8">
+        <!-- Sunny Yellow Vibrant Callout Banner -->
+        <div class="relative overflow-hidden rounded-3xl bg-[#FEF08A] p-7 text-[#111827] shadow-[0_20px_50px_rgba(254,240,138,0.16)] sm:p-10 lg:p-12">
+          <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#FDE047] opacity-60"></div>
+          <div class="pointer-events-none absolute -bottom-20 right-1/4 h-48 w-48 rounded-full bg-[#FED7AA] opacity-50"></div>
+
+          <div class="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div class="space-y-3 lg:col-span-8">
+              <div class="inline-flex items-center gap-2 rounded-full bg-[#0A1E42] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#FEF08A]">
+                <span class="material-symbols-outlined text-[16px]">support_agent</span>
+                Pusat Bantuan &amp; Layanan Resmi
+              </div>
+              <h2 class="font-headline text-2xl font-extrabold tracking-tight text-[#0A1E42] sm:text-4xl">
+                Kontak WhatsApp &amp; Email Resmi UTDI
+              </h2>
+              <p class="max-w-2xl text-sm leading-relaxed text-[#1f2937] sm:text-base">
+                Mengalami kendala akses formulir, jadwal kuliah/praktikum, atau administrasi? Hubungi unit layanan resmi kampus berikut.
+              </p>
+              <div class="rounded-2xl border border-[#0A1E42]/15 bg-[#0A1E42]/5 px-4 py-3 text-xs leading-relaxed text-[#0A1E42]">
+                <strong class="font-bold">Catatan Keamanan Penting:</strong>
+                Seluruh kontak layanan resmi UTDI tidak pernah meminta kata sandi (password), kode OTP, maupun kredensial akun Student Anda dengan alasan apa pun. Waspadai penipuan yang mengatasnamakan pihak kampus.
+              </div>
+            </div>
+
+            <div class="flex flex-col justify-center gap-3 sm:flex-row lg:col-span-4 lg:flex-col">
+              <a
+                href="https://api.whatsapp.com/send?phone=6289504000232"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2 rounded-full bg-[#0A1E42] px-6 py-3.5 text-center text-sm font-bold text-white shadow-lg transition-all hover:bg-[#112B5E]"
+              >
+                <span class="material-symbols-outlined text-[20px] text-[#4ade80]">chat</span>
+                <span>WhatsApp Akademik UTDI</span>
+              </a>
+              <a
+                href="https://api.whatsapp.com/send?phone=628159777143"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-center text-sm font-bold text-[#0A1E42] shadow-sm transition-all hover:bg-[#f3f4f6]"
+              >
+                <span class="material-symbols-outlined text-[20px] text-[#0284c7]">science</span>
+                <span>WhatsApp UPT Lab &amp; Sertifikasi</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        <div id="officialContactsGrid" class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-          <!-- Rendered by JS from OFFICIAL_CONTACTS -->
-        </div>
+        <!-- 3 Official Unit Contact Cards (Rendered dynamically from OFFICIAL_CONTACTS) -->
+        <div id="officialContactsGrid" class="grid grid-cols-1 gap-6 md:grid-cols-3"></div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="mt-auto border-t border-slate-200 bg-white">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-center text-xs text-slate-500 sm:flex-row sm:px-6 sm:text-left lg:px-8">
-      <div>
-        <p class="font-semibold text-slate-700">Portal Layanan Mahasiswa — Universitas Teknologi Digital Indonesia (UTDI)</p>
-        <p class="mt-0.5">Seluruh tautan mengarah ke portal, dokumen, dan formulir resmi unit terkait di lingkungan kampus UTDI.</p>
-        <p class="text-slate-700">© 2026 Student Staff. All Right Reserved. Design by <a href="https://www.instagram.com/wikawkwk?gwpx=NDI2ZXphNXNpZGVz" target="_blank" rel="noopener noreferrer" class="font-semibold text-academic-700 hover:underline">@wikawkwk</a></p> 
+  <footer class="mt-auto w-full border-t border-outline-variant/20 bg-surface-container-lowest py-10 text-on-surface-variant">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-12 lg:px-8">
+      <div class="space-y-3 lg:col-span-5">
+        <div class="flex items-center gap-2.5">
+          @include('partials.utdi-brand', [
+            'logoClass' => 'h-9 w-9',
+            'wordmarkClass' => 'h-5',
+          ])
+          <span class="rounded-full bg-tertiary px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-on-tertiary">Portal Mahasiswa</span>
+        </div>
+        <p class="max-w-md text-xs leading-relaxed text-on-surface-variant sm:text-sm">
+          Portal Layanan Mahasiswa — Universitas Teknologi Digital Indonesia (UTDI).<br />
+          Seluruh tautan mengarah ke portal, dokumen, dan formulir resmi unit terkait di lingkungan kampus UTDI.
+        </p>
       </div>
-      <div class="flex items-center gap-3">
-        <a href="#top" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-700 transition hover:border-academic-300 hover:bg-academic-50 hover:text-academic-700">
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m18 15-6-6-6 6" />
-          </svg>
-          Kembali ke Atas
-        </a>
 
-        @auth
-          <a href="{{ route('admin.services.index') }}" class="inline-flex items-center gap-1.5 rounded-lg bg-academic-700 px-3 py-1.5 font-semibold text-white transition hover:bg-academic-600">
-            Dashboard Admin
-          </a>
-        @else
-          <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-slate-700 transition hover:border-academic-300 hover:bg-academic-50 hover:text-academic-700">
-            Admin
-          </a>
-        @endauth
+      <div class="space-y-3 lg:col-span-4">
+        <h3 class="font-headline text-base font-bold text-on-surface">Navigasi Cepat</h3>
+        <ul class="space-y-2 text-xs sm:text-sm">
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px] text-tertiary">arrow_forward</span>
+            <a href="#layanan-populer" data-nav-key="pintasan" class="transition-colors hover:text-on-surface">Pintasan Layanan Prioritas</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px] text-tertiary">arrow_forward</span>
+            <a href="#layanan" data-nav-key="direktori" class="transition-colors hover:text-on-surface">Direktori Lengkap Layanan</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px] text-tertiary">arrow_forward</span>
+            <a href="#faq-section" class="transition-colors hover:text-on-surface">Tanya Jawab Layanan</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px] text-tertiary">arrow_forward</span>
+            <a href="#kontak-resmi" data-nav-key="kontak" class="transition-colors hover:text-on-surface">Kontak Resmi Kampus</a>
+          </li>
+        </ul>
       </div>
+
+      <div class="space-y-3 lg:col-span-3">
+        <h3 class="font-headline text-base font-bold text-on-surface">Akses &amp; Pengelola</h3>
+        <p class="text-xs leading-relaxed text-on-surface-variant">
+          Kelola daftar tautan layanan dan jadwal tayang melalui dashboard pengelola portal.
+        </p>
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <a href="#top" data-nav-key="beranda" class="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/30 bg-surface-container px-4 py-2 text-xs font-semibold text-on-surface transition hover:border-primary/50 hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+            Kembali ke Atas
+          </a>
+
+          @auth
+            <a href="{{ route('admin.services.index') }}" class="inline-flex items-center gap-1.5 rounded-full bg-tertiary px-4 py-2 text-xs font-bold text-on-tertiary transition hover:bg-tertiary-fixed">
+              <span class="material-symbols-outlined text-[15px]">dashboard</span>
+              Dashboard Admin
+            </a>
+          @else
+            <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/30 bg-surface-container px-4 py-2 text-xs font-semibold text-on-surface transition hover:border-tertiary/50 hover:text-tertiary">
+              <span class="material-symbols-outlined text-[15px]">lock</span>
+              Admin
+            </a>
+          @endauth
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-8 flex max-w-7xl flex-col items-center justify-between gap-2 border-t border-outline-variant/20 px-4 pt-6 text-center text-xs text-on-surface-variant sm:flex-row sm:px-6 sm:text-left lg:px-8">
+      <p>
+        © 2026 Student Staff. All Right Reserved. Design by
+        <a href="https://www.instagram.com/wikawkwk?gwpx=NDI2ZXphNXNpZGVz" target="_blank" rel="noopener noreferrer" class="font-semibold text-tertiary hover:underline">@wikawkwk</a>
+      </p>
+      <p class="text-primary-fixed-dim">Universitas Teknologi Digital Indonesia</p>
     </div>
   </footer>
 
@@ -336,17 +515,15 @@
     id="toast"
     role="status"
     aria-live="polite"
-    class="pointer-events-none fixed bottom-5 right-5 z-50 flex translate-y-4 items-center gap-2.5 rounded-xl bg-academic-950 px-4 py-3 text-sm font-medium text-white opacity-0 shadow-xl ring-1 ring-white/15 transition-all duration-200"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 flex translate-y-4 items-center gap-2.5 rounded-2xl border border-tertiary/30 bg-surface-container-high px-5 py-3.5 text-sm font-medium text-on-surface opacity-0 shadow-2xl transition-all duration-200"
   >
-    <svg class="h-4 w-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
+    <span class="material-symbols-outlined text-[20px] text-tertiary">check_circle</span>
     <span id="toastMessage">Disalin ke papan klip</span>
   </div>
 
   <script>
     // =========================================================================
-    // DATA SOURCE: Seluruh daftar tautan & kontak resmi dari "Link web kampus.txt"
+    // DATA SOURCE FROM LARAVEL CONTROLLER
     // =========================================================================
 
     const CATEGORIES = @json($categoriesPayload);
@@ -426,7 +603,7 @@
     ];
 
     // =========================================================================
-    // ICON & UTILITY HELPERS
+    // HELPERS & METADATA MAPS
     // =========================================================================
 
     function escapeHtml(str) {
@@ -436,6 +613,14 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
+    }
+
+    function safeUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (/^(https?:|mailto:|\/|#)/i.test(trimmed)) {
+        return escapeHtml(trimmed);
+      }
+      return '#';
     }
 
     function escapeRegex(str) {
@@ -481,43 +666,43 @@
     function getLinkTypeMeta(type) {
       const map = {
         form: {
-          bg: 'bg-violet-50 text-violet-700 ring-violet-200/80',
-          iconBg: 'bg-violet-100 text-violet-700',
+          bg: 'bg-violet-500/15 text-violet-200 ring-violet-400/30',
+          iconBg: 'bg-violet-500/20 text-violet-300',
           icon: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h6"/></svg>`,
         },
         sheet: {
-          bg: 'bg-emerald-50 text-emerald-700 ring-emerald-200/80',
-          iconBg: 'bg-emerald-100 text-emerald-700',
+          bg: 'bg-emerald-500/15 text-emerald-200 ring-emerald-400/30',
+          iconBg: 'bg-emerald-500/20 text-emerald-300',
           icon: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>`,
         },
         'drive-folder': {
-          bg: 'bg-sky-50 text-sky-700 ring-sky-200/80',
-          iconBg: 'bg-sky-100 text-sky-700',
+          bg: 'bg-sky-500/15 text-sky-200 ring-sky-400/30',
+          iconBg: 'bg-sky-500/20 text-sky-300',
           icon: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>`,
         },
         'drive-file': {
-          bg: 'bg-blue-50 text-blue-700 ring-blue-200/80',
-          iconBg: 'bg-blue-100 text-blue-700',
+          bg: 'bg-blue-500/15 text-blue-200 ring-blue-400/30',
+          iconBg: 'bg-blue-500/20 text-blue-300',
           icon: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>`,
         },
         web: {
-          bg: 'bg-academic-50 text-academic-700 ring-academic-200/80',
-          iconBg: 'bg-academic-100 text-academic-700',
+          bg: 'bg-secondary-container/45 text-primary ring-primary/30',
+          iconBg: 'bg-secondary-container/60 text-primary',
           icon: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
         },
         whatsapp: {
-          bg: 'bg-teal-50 text-teal-700 ring-teal-200/80',
-          iconBg: 'bg-teal-100 text-teal-700',
+          bg: 'bg-teal-500/15 text-teal-200 ring-teal-400/30',
+          iconBg: 'bg-teal-500/20 text-teal-300',
           icon: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
         },
         email: {
-          bg: 'bg-indigo-50 text-indigo-700 ring-indigo-200/80',
-          iconBg: 'bg-indigo-100 text-indigo-700',
+          bg: 'bg-indigo-500/15 text-indigo-200 ring-indigo-400/30',
+          iconBg: 'bg-indigo-500/20 text-indigo-300',
           icon: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
         },
         instagram: {
-          bg: 'bg-pink-50 text-pink-700 ring-pink-200/80',
-          iconBg: 'bg-pink-100 text-pink-700',
+          bg: 'bg-pink-500/15 text-pink-200 ring-pink-400/30',
+          iconBg: 'bg-pink-500/20 text-pink-300',
           icon: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
         },
       };
@@ -527,29 +712,26 @@
     function getCategoryTheme(category) {
       const themes = {
         Akademik: {
-          badge: 'bg-academic-50 text-academic-700 ring-academic-200',
-          iconBox: 'bg-academic-600 text-white',
-          sectionAccent: 'border-academic-600',
-          sectionPill: 'bg-academic-100 text-academic-800',
+          badge: 'bg-secondary-container/45 text-primary ring-primary/30',
+          iconBox: 'bg-secondary-container text-secondary-fixed',
+          sectionAccent: 'border-primary',
         },
         Perpustakaan: {
-          badge: 'bg-sky-50 text-sky-700 ring-sky-200',
-          iconBox: 'bg-sky-600 text-white',
-          sectionAccent: 'border-sky-600',
-          sectionPill: 'bg-sky-100 text-sky-800',
+          badge: 'bg-sky-500/15 text-sky-200 ring-sky-400/30',
+          iconBox: 'bg-sky-700 text-white',
+          sectionAccent: 'border-sky-400',
         },
         'UPT Lab & Sertifikasi': {
-          badge: 'bg-indigo-50 text-indigo-700 ring-indigo-200',
-          iconBox: 'bg-indigo-600 text-white',
-          sectionAccent: 'border-indigo-600',
-          sectionPill: 'bg-indigo-100 text-indigo-800',
+          badge: 'bg-amber-500/15 text-tertiary ring-tertiary/35',
+          iconBox: 'bg-tertiary text-on-tertiary',
+          sectionAccent: 'border-tertiary',
         },
       };
       return themes[category] || themes.Akademik;
     }
 
     // =========================================================================
-    // STATE MANAGEMENT
+    // STATE & DOM REFERENCES
     // =========================================================================
 
     const state = {
@@ -559,21 +741,251 @@
 
     const searchInput = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const searchSubmitBtn = document.getElementById('searchSubmitBtn');
     const resetAllBtn = document.getElementById('resetAllBtn');
     const emptyResetBtn = document.getElementById('emptyResetBtn');
     const categoryFiltersEl = document.getElementById('categoryFilters');
     const servicesContainerEl = document.getElementById('servicesContainer');
+    const bentoGridEl = document.getElementById('bentoGrid');
     const emptyStateEl = document.getElementById('emptyState');
     const emptyQueryTextEl = document.getElementById('emptyQueryText');
     const resultSummaryEl = document.getElementById('resultSummary');
     const officialContactsGridEl = document.getElementById('officialContactsGrid');
     const focusSearchBtn = document.getElementById('focusSearchBtn');
     const navToeflShortcut = document.getElementById('navToeflShortcut');
-    const heroTotalLinks = document.getElementById('heroTotalLinks');
+    const mobileToeflShortcut = document.getElementById('mobileToeflShortcut');
+    const desktopNavEl = document.getElementById('desktopPrimaryNav');
+    const mobileNavEl = document.getElementById('mobilePrimaryNav');
 
-    // Compute total links on load
-    const totalLinksAll = SERVICE_CARDS.reduce((sum, card) => sum + card.links.length, 0);
-    if (heroTotalLinks) heroTotalLinks.textContent = String(totalLinksAll);
+    function setActiveNav(key) {
+      if (desktopNavEl) {
+        desktopNavEl.querySelectorAll('.nav-pill[data-nav-key]').forEach((item) => {
+          const isActive = item.dataset.navKey === key;
+          const isToefl = item.dataset.navKey === 'toefl';
+          const dot = item.querySelector('.nav-toefl-dot');
+
+          item.classList.remove(
+            'bg-primary',
+            'text-on-primary',
+            'font-bold',
+            'font-semibold',
+            'text-on-surface-variant',
+            'hover:bg-surface-container-high',
+            'hover:text-on-surface',
+            'text-tertiary',
+            'hover:bg-tertiary/15',
+            'hover:text-tertiary-fixed',
+          );
+
+          if (isActive) {
+            item.classList.add('bg-primary', 'font-bold', 'text-on-primary');
+            item.setAttribute('aria-current', 'page');
+            if (dot) {
+              dot.classList.remove('bg-tertiary');
+              dot.classList.add('bg-on-primary');
+            }
+          } else if (isToefl) {
+            item.classList.add('font-semibold', 'text-tertiary', 'hover:bg-tertiary/15', 'hover:text-tertiary-fixed');
+            item.removeAttribute('aria-current');
+            if (dot) {
+              dot.classList.remove('bg-on-primary');
+              dot.classList.add('bg-tertiary');
+            }
+          } else {
+            item.classList.add('font-semibold', 'text-on-surface-variant', 'hover:bg-surface-container-high', 'hover:text-on-surface');
+            item.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      if (mobileNavEl) {
+        mobileNavEl.querySelectorAll('.mobile-nav-pill[data-mobile-nav-key]').forEach((item) => {
+          const isActive = item.dataset.mobileNavKey === key;
+          const isToefl = item.dataset.mobileNavKey === 'toefl';
+
+          item.classList.remove(
+            'border-primary',
+            'bg-primary',
+            'font-bold',
+            'text-on-primary',
+            'border-outline-variant/25',
+            'bg-surface-container-low',
+            'font-semibold',
+            'text-on-surface-variant',
+            'border-tertiary/40',
+            'bg-tertiary/10',
+            'text-tertiary',
+          );
+
+          if (isActive) {
+            item.classList.add('border-primary', 'bg-primary', 'font-bold', 'text-on-primary');
+          } else if (isToefl) {
+            item.classList.add('border-tertiary/40', 'bg-tertiary/10', 'font-semibold', 'text-tertiary');
+          } else {
+            item.classList.add('border-outline-variant/25', 'bg-surface-container-low', 'font-semibold', 'text-on-surface-variant');
+          }
+        });
+      }
+    }
+
+    document.querySelectorAll('[data-nav-key]').forEach((el) => {
+      el.addEventListener('click', () => {
+        setActiveNav(el.dataset.navKey);
+      });
+    });
+
+    document.querySelectorAll('[data-mobile-nav-key]').forEach((el) => {
+      el.addEventListener('click', () => {
+        setActiveNav(el.dataset.mobileNavKey);
+      });
+    });
+
+    const hashNavMap = {
+      '#top': 'beranda',
+      '#papan-pengumuman': 'pengumuman',
+      '#layanan-populer': 'pintasan',
+      '#layanan': 'direktori',
+      '#kontak-resmi': 'kontak',
+    };
+    setActiveNav(hashNavMap[window.location.hash] || 'beranda');
+
+    // =========================================================================
+    // PINTASAN POPULER (4 VIBRANT BENTO CARDS FROM REAL PORTAL DATA)
+    // =========================================================================
+
+    function jumpToServiceCard(category, cardId) {
+      state.activeCategory = category || 'Semua';
+      state.searchQuery = '';
+      searchInput.value = '';
+      renderApp();
+
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`card-${cardId}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('card-flash-ring');
+          setTimeout(() => el.classList.remove('card-flash-ring'), 1600);
+        } else {
+          document.getElementById('layanan')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    function renderBentoShortcuts() {
+      if (!bentoGridEl) return;
+
+      const sectionEl = document.getElementById('layanan-populer');
+      if (SERVICE_CARDS.length === 0) {
+        if (sectionEl) sectionEl.classList.add('hidden');
+        return;
+      }
+      if (sectionEl) sectionEl.classList.remove('hidden');
+
+      const palettes = [
+        {
+          cardClass: 'bg-[#FEF08A] text-[#0b1326] shadow-[0_10px_30px_rgba(254,240,138,0.16)]',
+          badgeClass: 'bg-[#171f33] text-[#FEF08A]',
+          iconWrapClass: 'bg-[#171f33]/10 text-[#171f33]',
+          titleClass: 'text-[#0b1326]',
+          subtitleClass: 'text-[#31394d]',
+          dividerClass: 'border-[#171f33]/15',
+          btnClass: 'bg-[#0b1326] hover:bg-[#171f33] text-white',
+        },
+        {
+          cardClass: 'bg-[#BAE6FD] text-[#082f49] shadow-[0_10px_30px_rgba(186,230,253,0.16)]',
+          badgeClass: 'bg-[#0284c7] text-white',
+          iconWrapClass: 'bg-[#0369a1]/10 text-[#0369a1]',
+          titleClass: 'text-[#082f49]',
+          subtitleClass: 'text-[#0c4a6e]',
+          dividerClass: 'border-[#0284c7]/20',
+          btnClass: 'bg-[#0369a1] hover:bg-[#0284c7] text-white',
+        },
+        {
+          cardClass: 'bg-[#FED7AA] text-[#7c2d12] shadow-[0_10px_30px_rgba(254,215,170,0.16)]',
+          badgeClass: 'bg-[#ea580c] text-white',
+          iconWrapClass: 'bg-[#c2410c]/10 text-[#c2410c]',
+          titleClass: 'text-[#7c2d12]',
+          subtitleClass: 'text-[#9a3412]',
+          dividerClass: 'border-[#ea580c]/20',
+          btnClass: 'bg-[#c2410c] hover:bg-[#ea580c] text-white',
+        },
+        {
+          cardClass: 'bg-surface-container-high text-on-surface border border-outline-variant/25 shadow-vibrant-card',
+          badgeClass: 'bg-tertiary text-on-tertiary',
+          iconWrapClass: 'bg-surface-container-highest text-tertiary',
+          titleClass: 'text-on-surface',
+          subtitleClass: 'text-on-surface-variant',
+          dividerClass: 'border-outline-variant/30',
+          btnClass: 'bg-primary hover:bg-primary-fixed text-on-primary',
+        },
+      ];
+
+      // Pick up to 4 representative distinct cards from real SERVICE_CARDS
+      const pickers = [
+        (c) => /jadwal|akreditasi/i.test(c.title),
+        (c) => /yudisium|pddikti|cuti|administrasi/i.test(c.title),
+        (c) => /perpustakaan|tugas akhir|laporan/i.test(`${c.category} ${c.title}`),
+        (c) => /toefl|sertifikasi/i.test(c.title) || Boolean(c.requiresStudentAccount),
+      ];
+
+      const chosen = [];
+      pickers.forEach((predicate) => {
+        const match = SERVICE_CARDS.find((card) => !chosen.includes(card) && predicate(card));
+        if (match) chosen.push(match);
+      });
+
+      SERVICE_CARDS.forEach((card) => {
+        if (chosen.length < 4 && !chosen.includes(card)) {
+          chosen.push(card);
+        }
+      });
+
+      bentoGridEl.innerHTML = chosen
+        .map((card, idx) => {
+          const p = palettes[idx % palettes.length];
+          const badgeLabel = card.requiresStudentAccount ? 'Wajib Akun Student' : card.category;
+
+          return `
+            <div class="group relative flex flex-col justify-between rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1.5 sm:p-7 ${p.cardClass}">
+              <div>
+                <div class="mb-6 flex items-center justify-between gap-2">
+                  <span class="rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${p.badgeClass}">
+                    ${escapeHtml(badgeLabel)}
+                  </span>
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${p.iconWrapClass}">
+                    ${getCardIconSvg(card.icon, 'h-5 w-5')}
+                  </div>
+                </div>
+                <h3 class="font-headline text-xl font-bold leading-snug ${p.titleClass}">
+                  ${escapeHtml(card.title)}
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed ${p.subtitleClass}">
+                  ${escapeHtml(card.subtitle || '')}
+                </p>
+              </div>
+              <div class="mt-8 flex items-center justify-between gap-2 border-t pt-5 ${p.dividerClass}">
+                <span class="text-xs font-bold opacity-80">${card.links.length} Tautan</span>
+                <button
+                  type="button"
+                  data-jump-category="${escapeHtml(card.category)}"
+                  data-jump-card="${escapeHtml(card.id)}"
+                  class="bento-jump-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold shadow-sm transition-all group-hover:gap-2.5 sm:text-sm ${p.btnClass}"
+                >
+                  <span>Lihat Tautan</span>
+                  <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      bentoGridEl.querySelectorAll('.bento-jump-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          jumpToServiceCard(btn.dataset.jumpCategory, btn.dataset.jumpCard);
+        });
+      });
+    }
 
     // =========================================================================
     // FILTERING LOGIC
@@ -599,7 +1011,7 @@
             return { ...card, matchedLinks: card.links };
           }
 
-          const cardMeta = `${card.title} ${card.subtitle} ${card.category} ${card.warningBadge || ''} ${card.warningDetail || ''}`;
+          const cardMeta = `${card.title} ${card.subtitle || ''} ${card.category} ${card.warningBadge || ''} ${card.warningDetail || ''}`;
 
           const matchedLinks = card.links.filter((link) => {
             const combined = `${card.category} ${link.title} ${link.note || ''} ${link.typeLabel} ${link.keywords || ''} ${link.url}`;
@@ -610,7 +1022,6 @@
             return { ...card, matchedLinks };
           }
 
-          // Fallback: if the card header/subtitle itself matched all tokens, show all its links
           if (matchesTokens(cardMeta, tokens)) {
             return { ...card, matchedLinks: card.links };
           }
@@ -626,7 +1037,7 @@
     }
 
     // =========================================================================
-    // RENDER FUNCTIONS
+    // RENDER FUNCTIONS (VIBRANT DARK CATALOG)
     // =========================================================================
 
     function renderCategoryFilters() {
@@ -640,13 +1051,16 @@
             role="tab"
             aria-selected="${isActive}"
             data-category="${escapeHtml(cat.id)}"
-            class="inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
+            class="inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold transition-all sm:text-sm ${
               isActive
-                ? 'bg-academic-700 text-white shadow-sm ring-1 ring-academic-700'
-                : 'bg-slate-100 text-slate-700 hover:bg-academic-50 hover:text-academic-700'
+                ? 'bg-tertiary text-on-tertiary shadow-[0_4px_18px_rgba(255,185,95,0.28)]'
+                : 'border border-outline-variant/20 bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
             }"
           >
             <span>${escapeHtml(cat.label)}</span>
+            <span class="rounded-full px-2 py-0.5 text-[11px] font-bold ${
+              isActive ? 'bg-on-tertiary/15 text-on-tertiary' : 'bg-surface-container-highest text-primary'
+            }">${count}</span>
           </button>
         `;
       }).join('');
@@ -661,42 +1075,41 @@
 
     function renderLinkItem(link, isWarningCard, query) {
       const meta = getLinkTypeMeta(link.type);
-      const isMailto = link.url.startsWith('mailto:');
+      const href = safeUrl(link.url);
+      const isMailto = String(link.url || '').startsWith('mailto:');
       const targetAttr = isMailto ? '' : 'target="_blank" rel="noopener noreferrer"';
 
       return `
         <a
-          href="${escapeHtml(link.url)}"
+          href="${href}"
           ${targetAttr}
-          class="group flex items-start justify-between gap-3 rounded-xl border p-3.5 transition-all duration-150 ${
+          class="group flex items-start justify-between gap-3 rounded-2xl border p-4 transition-all duration-150 ${
             isWarningCard
-              ? 'border-amber-200/90 bg-white hover:border-amber-400 hover:bg-amber-50/50 hover:shadow-sm'
-              : 'border-slate-200/80 bg-slate-50/50 hover:border-academic-300 hover:bg-academic-50/50 hover:shadow-sm'
+              ? 'border-tertiary/30 bg-surface-container-high/80 hover:border-tertiary/70 hover:bg-surface-container-highest'
+              : 'border-outline-variant/20 bg-surface-container-high/60 hover:border-primary/45 hover:bg-surface-container-highest'
           }"
         >
           <div class="flex min-w-0 items-start gap-3">
-            <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${meta.iconBg} transition-transform group-hover:scale-105">
+            <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform group-hover:scale-105 ${meta.iconBg}">
               ${meta.icon}
             </span>
             <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <p class="text-sm font-semibold text-slate-800 transition-colors group-hover:text-academic-800">
-                  ${highlightText(link.title, query)}
-                </p>
-              </div>
+              <p class="text-sm font-semibold text-on-surface transition-colors group-hover:text-primary">
+                ${highlightText(link.title, query)}
+              </p>
               ${
                 link.note
-                  ? `<p class="mt-0.5 text-xs leading-relaxed text-slate-500">${highlightText(link.note, query)}</p>`
+                  ? `<p class="mt-1 text-xs leading-relaxed text-on-surface-variant">${highlightText(link.note, query)}</p>`
                   : ''
               }
-              <div class="mt-2 flex flex-wrap items-center gap-1.5">
-                <span class="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ${meta.bg}">
+              <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${meta.bg}">
                   ${escapeHtml(link.typeLabel)}
                 </span>
                 ${
                   isWarningCard
-                    ? `<span class="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900 ring-1 ring-amber-300/80">
-                        <svg class="h-3 w-3 text-amber-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    ? `<span class="inline-flex items-center gap-1 rounded-full bg-tertiary/15 px-2.5 py-0.5 text-[11px] font-bold text-tertiary ring-1 ring-tertiary/35">
+                        <span class="material-symbols-outlined text-[12px]">lock</span>
                         Akun Student
                       </span>`
                     : ''
@@ -705,11 +1118,8 @@
             </div>
           </div>
 
-          <span class="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-white group-hover:text-academic-700 group-hover:shadow-sm">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
+          <span class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-container text-on-surface-variant transition-all group-hover:bg-primary group-hover:text-on-primary">
+            <span class="material-symbols-outlined text-[16px]">north_east</span>
           </span>
         </a>
       `;
@@ -719,6 +1129,7 @@
       const theme = getCategoryTheme(card.category);
       const isWarning = Boolean(card.requiresStudentAccount);
       const colSpanClass = card.colSpan === 2 ? 'lg:col-span-2' : '';
+
       let linksGridClass = 'grid grid-cols-1 gap-3';
       if (card.colSpan === 2) {
         if (card.matchedLinks.length === 3 && isWarning) {
@@ -731,63 +1142,57 @@
       return `
         <article
           id="card-${escapeHtml(card.id)}"
-          class="animate-card-in scroll-mt-24 flex flex-col rounded-2xl border p-5 shadow-card transition-shadow duration-200 hover:shadow-card-hover sm:p-6 ${colSpanClass} ${
+          class="animate-card-in scroll-mt-24 flex flex-col rounded-3xl border p-6 shadow-vibrant-card transition-all duration-200 sm:p-7 ${colSpanClass} ${
             isWarning
-              ? 'border-amber-300 bg-gradient-to-b from-amber-50/70 via-white to-white ring-2 ring-amber-200/70'
-              : 'border-slate-200/90 bg-white'
+              ? 'border-tertiary/55 bg-gradient-to-b from-[#251d14] via-surface-container-low to-surface-container-low ring-1 ring-tertiary/25'
+              : 'border-outline-variant/25 bg-surface-container-low hover:border-primary/35 hover:bg-surface-container'
           }"
         >
           <!-- Card Header -->
           <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div class="flex items-start gap-3.5">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl shadow-sm ${
-                isWarning ? 'bg-amber-500 text-white' : theme.iconBox
+            <div class="flex items-start gap-4">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm ${
+                isWarning ? 'bg-tertiary text-on-tertiary' : theme.iconBox
               }">
                 ${getCardIconSvg(card.icon, 'h-5 w-5')}
               </div>
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${theme.badge}">
+                  <span class="inline-flex items-center rounded-full px-3 py-0.5 text-[11px] font-semibold ring-1 ${theme.badge}">
                     ${escapeHtml(card.category)}
                   </span>
                   ${
                     isWarning
-                      ? `<span class="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-white shadow-sm">
-                          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                            <line x1="12" x2="12" y1="9" y2="13"/>
-                            <line x1="12" x2="12.01" y1="17" y2="17"/>
-                          </svg>
+                      ? `<span class="inline-flex items-center gap-1.5 rounded-full bg-[#ef4444] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-white shadow-sm">
+                          <span class="material-symbols-outlined text-[14px]">warning</span>
                           ${escapeHtml(card.warningBadge)}
                         </span>`
                       : ''
                   }
                 </div>
-                <h3 class="mt-1.5 text-lg font-bold text-slate-900 sm:text-xl">
+                <h3 class="mt-2 font-headline text-lg font-bold text-on-surface sm:text-xl">
                   ${highlightText(card.title, query)}
                 </h3>
-                <p class="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
-                  ${highlightText(card.subtitle, query)}
-                </p>
+                ${
+                  card.subtitle
+                    ? `<p class="mt-1 text-xs leading-relaxed text-on-surface-variant sm:text-sm">
+                        ${highlightText(card.subtitle, query)}
+                      </p>`
+                    : ''
+                }
               </div>
             </div>
-
-            
           </div>
 
           ${
             isWarning
-              ? `<!-- Special Student Account Alert Box -->
-                <div class="mt-4 flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-100/75 px-4 py-3 text-amber-950">
-                  <div class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-500 text-white">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-                      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                    </svg>
+              ? `<div class="mt-5 flex items-start gap-3 rounded-2xl border border-tertiary/35 bg-tertiary-container/70 px-4 py-3.5 text-tertiary-fixed">
+                  <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-tertiary text-on-tertiary">
+                    <span class="material-symbols-outlined text-[18px]">lock</span>
                   </div>
                   <div class="text-xs leading-relaxed sm:text-sm">
-                    <p class="font-bold text-amber-950">Perhatian: Wajib Akun Student UTDI</p>
-                    <p class="mt-0.5 text-amber-900">${escapeHtml(card.warningDetail)}</p>
+                    <p class="font-bold text-tertiary">Perhatian: Wajib Akun Student UTDI</p>
+                    <p class="mt-0.5 text-tertiary-fixed/90">${escapeHtml(card.warningDetail)}</p>
                   </div>
                 </div>`
               : ''
@@ -805,7 +1210,6 @@
       const query = state.searchQuery.trim();
       const filteredCards = getFilteredCards();
 
-      // Controls visibility
       clearSearchBtn.classList.toggle('hidden', query.length === 0);
       clearSearchBtn.classList.toggle('inline-flex', query.length > 0);
 
@@ -814,14 +1218,15 @@
       resetAllBtn.classList.toggle('inline-flex', isFiltered);
 
       const totalMatchedLinks = filteredCards.reduce((sum, c) => sum + c.matchedLinks.length, 0);
-
-      // if (query.length > 0) {
-      //   resultSummaryEl.innerHTML = `Ditemukan <strong class="text-academic-700">${totalMatchedLinks} tautan</strong> pada <strong class="text-academic-700">${filteredCards.length} kartu layanan</strong>`;
-      // } else if (state.activeCategory !== 'Semua') {
-      //   resultSummaryEl.innerHTML = `Kategori <strong class="text-academic-700">${escapeHtml(state.activeCategory)}</strong> • ${totalMatchedLinks} tautan tersedia`;
-      // } else {
-      //   resultSummaryEl.innerHTML = `Menampilkan seluruh <strong class="text-academic-700">${totalMatchedLinks} tautan</strong> dalam ${filteredCards.length} kartu layanan`;
-      // }
+      if (resultSummaryEl) {
+        if (query.length > 0) {
+          resultSummaryEl.innerHTML = `Ditemukan <strong class="text-tertiary">${totalMatchedLinks} tautan</strong> pada <strong class="text-primary">${filteredCards.length} kartu</strong>`;
+        } else if (state.activeCategory !== 'Semua') {
+          resultSummaryEl.innerHTML = `Kategori <strong class="text-tertiary">${escapeHtml(state.activeCategory)}</strong> • ${totalMatchedLinks} tautan tersedia`;
+        } else {
+          resultSummaryEl.innerHTML = `Menampilkan seluruh <strong class="text-primary">${totalMatchedLinks} tautan</strong> dalam ${filteredCards.length} kelompok layanan`;
+        }
+      }
 
       if (filteredCards.length === 0) {
         servicesContainerEl.innerHTML = '';
@@ -832,26 +1237,30 @@
 
       emptyStateEl.classList.add('hidden');
 
-      // Group cards by category order: Akademik, Perpustakaan, UPT Lab & Sertifikasi
-      const categoryOrder = ['Akademik', 'Perpustakaan', 'UPT Lab & Sertifikasi'];
-      const sectionsHtml = categoryOrder
+      const preferredOrder = ['Akademik', 'Perpustakaan', 'UPT Lab & Sertifikasi'];
+      const presentCategories = [...new Set(filteredCards.map((c) => c.category))];
+      const orderedCategories = [
+        ...preferredOrder.filter((name) => presentCategories.includes(name)),
+        ...presentCategories.filter((name) => !preferredOrder.includes(name)),
+      ];
+
+      const sectionsHtml = orderedCategories
         .map((catName) => {
           const cardsInCat = filteredCards.filter((c) => c.category === catName);
           if (cardsInCat.length === 0) return '';
 
           const catObj = CATEGORIES.find((c) => c.id === catName);
           const theme = getCategoryTheme(catName);
+          const sectionSlug = catName.replace(/\W+/g, '-').toLowerCase();
 
           return `
-            <section aria-labelledby="section-${escapeHtml(catName.replace(/\W+/g, '-').toLowerCase())}">
-              <div class="mb-5 flex flex-col gap-2 border-l-4 ${theme.sectionAccent} pl-4 sm:flex-row sm:items-center sm:justify-between">
+            <section aria-labelledby="section-${escapeHtml(sectionSlug)}">
+              <div class="mb-6 flex flex-col gap-2 border-l-4 ${theme.sectionAccent} pl-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <div class="flex items-center gap-2.5">
-                    <h2 id="section-${escapeHtml(catName.replace(/\W+/g, '-').toLowerCase())}" class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-                      ${escapeHtml(catName)}
-                    </h2>
-                  </div>
-                  <p class="mt-0.5 text-xs text-slate-500 sm:text-sm">${escapeHtml(catObj ? catObj.description : '')}</p>
+                  <h3 id="section-${escapeHtml(sectionSlug)}" class="font-headline text-xl font-bold tracking-tight text-on-surface sm:text-2xl">
+                    ${escapeHtml(catName)}
+                  </h3>
+                  <p class="mt-0.5 text-xs text-on-surface-variant sm:text-sm">${escapeHtml(catObj ? catObj.description : '')}</p>
                 </div>
               </div>
 
@@ -870,32 +1279,30 @@
       officialContactsGridEl.innerHTML = OFFICIAL_CONTACTS.map((group) => {
         const itemsHtml = group.items
           .map((item) => {
-            const isMailto = item.href.startsWith('mailto:');
+            const href = safeUrl(item.href);
+            const isMailto = String(item.href || '').startsWith('mailto:');
             const targetAttr = isMailto ? '' : 'target="_blank" rel="noopener noreferrer"';
             const meta = getLinkTypeMeta(item.type);
 
             return `
-              <div class="rounded-xl bg-white/10 p-3.5 ring-1 ring-white/15 transition hover:bg-white/15">
+              <div class="rounded-2xl border border-outline-variant/20 bg-surface-container-high/70 p-4 transition hover:border-primary/35 hover:bg-surface-container-highest">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-medium uppercase tracking-wider text-academic-200">${escapeHtml(item.label)}</span>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-primary">${escapeHtml(item.label)}</span>
                   <button
                     type="button"
                     data-copy="${escapeHtml(item.copyValue)}"
-                    class="copy-btn inline-flex items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-academic-100 transition hover:bg-white/25 hover:text-white"
+                    class="copy-btn inline-flex items-center gap-1 rounded-full bg-surface-container px-2.5 py-1 text-[11px] font-semibold text-on-surface-variant transition hover:bg-tertiary hover:text-on-tertiary"
                     title="Salin ${escapeHtml(item.display)}"
                   >
-                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
-                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
-                    </svg>
+                    <span class="material-symbols-outlined text-[13px]">content_copy</span>
                     Salin
                   </button>
                 </div>
-                <p class="mt-1 truncate text-sm font-bold text-white sm:text-base">${escapeHtml(item.display)}</p>
+                <p class="mt-1.5 truncate text-sm font-bold text-on-surface sm:text-base">${escapeHtml(item.display)}</p>
                 <a
-                  href="${escapeHtml(item.href)}"
+                  href="${href}"
                   ${targetAttr}
-                  class="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-white px-3 py-2 text-xs font-bold text-academic-900 shadow-sm transition hover:bg-academic-50"
+                  class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-on-primary shadow-sm transition hover:bg-primary-fixed"
                 >
                   ${meta.icon}
                   <span>${escapeHtml(item.cta)}</span>
@@ -906,15 +1313,15 @@
           .join('');
 
         return `
-          <div class="flex flex-col justify-between rounded-2xl bg-white/10 p-5 ring-1 ring-white/15 backdrop-blur-sm">
+          <div class="flex flex-col justify-between rounded-3xl border border-outline-variant/25 bg-surface-container p-6 shadow-vibrant-card">
             <div>
-              <span class="inline-block rounded-full bg-academic-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-sky-200 ring-1 ring-sky-300/30">
+              <span class="inline-block rounded-full bg-secondary-container/45 px-3 py-1 text-[11px] font-semibold text-secondary ring-1 ring-primary/25">
                 ${escapeHtml(group.badge)}
               </span>
-              <h3 class="mt-2.5 text-lg font-extrabold text-white">${escapeHtml(group.unit)}</h3>
-              <p class="mt-1 text-xs leading-relaxed text-academic-100/80">${escapeHtml(group.description)}</p>
+              <h3 class="mt-3 font-headline text-xl font-bold text-on-surface">${escapeHtml(group.unit)}</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-on-surface-variant sm:text-sm">${escapeHtml(group.description)}</p>
             </div>
-            <div class="mt-4 space-y-3">
+            <div class="mt-5 space-y-3">
               ${itemsHtml}
             </div>
           </div>
@@ -934,7 +1341,7 @@
     }
 
     // =========================================================================
-    // INTERACTIONS: LIVE SEARCH, SHORTCUTS, CLIPBOARD & TOAST
+    // INTERACTIONS: SEARCH, SHORTCUTS, FAQ ACCORDION, CLIPBOARD & TOAST
     // =========================================================================
 
     let toastTimer = null;
@@ -949,7 +1356,7 @@
       toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', 'translate-y-4');
-      }, 2400);
+      }, 2600);
     }
 
     async function copyToClipboard(text) {
@@ -977,10 +1384,58 @@
       renderApp();
     }
 
-    // Live search input listener
+    function openToeflSection() {
+      const toeflCard = SERVICE_CARDS.find((c) => /toefl/i.test(c.title) || /toefl/i.test(c.id))
+        || SERVICE_CARDS.find((c) => c.category === 'UPT Lab & Sertifikasi');
+
+      if (toeflCard) {
+        jumpToServiceCard(toeflCard.category, toeflCard.id);
+      } else {
+        state.activeCategory = 'UPT Lab & Sertifikasi';
+        state.searchQuery = '';
+        searchInput.value = '';
+        renderApp();
+        document.getElementById('layanan')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleFaq(button) {
+      const item = button.closest('.faq-item');
+      const content = item.querySelector('.faq-content');
+      const icon = button.querySelector('.faq-icon');
+      const isExpanded = !content.classList.contains('hidden');
+
+      document.querySelectorAll('.faq-item').forEach((otherItem) => {
+        if (otherItem !== item) {
+          otherItem.querySelector('.faq-content').classList.add('hidden');
+          otherItem.querySelector('.faq-content').classList.remove('block');
+          const otherIcon = otherItem.querySelector('.faq-icon');
+          otherIcon.classList.remove('rotate-180', 'text-tertiary');
+          otherIcon.classList.add('text-outline');
+        }
+      });
+
+      if (isExpanded) {
+        content.classList.add('hidden');
+        content.classList.remove('block');
+        icon.classList.remove('rotate-180', 'text-tertiary');
+        icon.classList.add('text-outline');
+      } else {
+        content.classList.remove('hidden');
+        content.classList.add('block');
+        icon.classList.add('rotate-180', 'text-tertiary');
+        icon.classList.remove('text-outline');
+      }
+    }
+
     searchInput.addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
       renderServices();
+    });
+
+    searchSubmitBtn?.addEventListener('click', () => {
+      document.getElementById('layanan')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!searchInput.value.trim()) searchInput.focus();
     });
 
     clearSearchBtn.addEventListener('click', () => {
@@ -993,7 +1448,6 @@
     resetAllBtn.addEventListener('click', resetAllFilters);
     emptyResetBtn.addEventListener('click', resetAllFilters);
 
-    // Quick search chips
     document.querySelectorAll('.quick-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         const keyword = chip.dataset.quickSearch || '';
@@ -1001,31 +1455,18 @@
         state.searchQuery = keyword;
         searchInput.value = keyword;
         renderApp();
-        document.getElementById('layanan').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('layanan')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
 
-    // Navbar shortcut to TOEFL & Sertifikasi card
-    navToeflShortcut.addEventListener('click', () => {
-      state.activeCategory = 'UPT Lab & Sertifikasi';
-      state.searchQuery = '';
-      searchInput.value = '';
-      renderApp();
-      requestAnimationFrame(() => {
-        const card = document.getElementById('card-lab-toefl-sertifikasi');
-        if (card) {
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      });
-    });
+    navToeflShortcut?.addEventListener('click', openToeflSection);
+    mobileToeflShortcut?.addEventListener('click', openToeflSection);
 
-    // Search button in top navbar
-    focusSearchBtn.addEventListener('click', () => {
+    focusSearchBtn?.addEventListener('click', () => {
       searchInput.focus();
       searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
-    // Keyboard shortcuts: '/' or Ctrl/Cmd+K to focus search; Escape to clear
     document.addEventListener('keydown', (e) => {
       const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
       const isTyping = activeTag === 'input' || activeTag === 'textarea';
@@ -1046,6 +1487,7 @@
     });
 
     // Initial render
+    renderBentoShortcuts();
     renderApp();
     renderOfficialContacts();
   </script>

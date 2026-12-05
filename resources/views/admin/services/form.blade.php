@@ -1,192 +1,228 @@
 <!DOCTYPE html>
-<html lang="id">
+<html class="dark" lang="id">
 <head>
-  <script>
-  if (!sessionStorage.getItem('utdi_admin_tab_active')) {
-    window.addEventListener('DOMContentLoaded', () => {
-      const logoutForm = document.querySelector('form[action*="logout"]');
-      if (logoutForm) {
-        logoutForm.submit();
-      }
-    });
-  }
-</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ $service->exists ? 'Edit' : 'Tambah' }} Tautan — Admin Portal UTDI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  @include('partials.admin-tab-guard')
+  @include('partials.vibrant-head', [
+    'title' => ($service->exists ? 'Edit' : 'Tambah') . ' Tautan — Admin Portal UTDI',
+  ])
 </head>
-<body class="min-h-screen bg-slate-50 font-['Plus_Jakarta_Sans'] text-slate-800 py-8 px-4">
-  <div class="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
-      <h1 class="text-xl font-extrabold text-slate-900">{{ $service->exists ? 'Edit Tautan Layanan' : 'Tambah Tautan Layanan Baru' }}</h1>
-      <a href="{{ route('admin.services.index') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">&larr; Kembali</a>
-    </div>
+<body class="min-h-screen bg-surface font-sans text-on-surface antialiased selection:bg-tertiary selection:text-on-tertiary">
+  @include('partials.admin-header', ['maxWidth' => 'max-w-4xl'])
 
-    @if ($errors->any())
-      <div class="mb-5 rounded-xl bg-red-50 border border-red-200 p-3.5 text-xs text-red-700">
-        <ul class="list-disc pl-4 space-y-1">
-          @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-          @endforeach
-        </ul>
-      </div>
-    @endif
-
-    <form method="POST" action="{{ $service->exists ? route('admin.services.update', $service) : route('admin.services.store') }}" class="space-y-5">
-      @csrf
-      @if ($service->exists) @method('PUT') @endif
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <main class="mx-auto max-w-3xl px-4 py-8">
+    <div class="rounded-3xl border border-outline-variant/25 bg-surface-container-low p-6 shadow-vibrant-card sm:p-8">
+      <div class="mb-6 flex items-center justify-between border-b border-outline-variant/20 pb-5">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Unit / Kategori Utama *</label>
-          <select name="category_id" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
-            @foreach ($categories as $cat)
-              <option value="{{ $cat->id }}" @selected(old('category_id', $service->category_id) == $cat->id)>{{ $cat->name }}</option>
+          <span class="mb-1.5 inline-block rounded-full bg-secondary-container/45 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary">Formulir Layanan</span>
+          <h1 class="font-headline text-xl font-extrabold text-on-surface sm:text-2xl">
+            {{ $service->exists ? 'Edit Tautan Layanan' : 'Tambah Tautan Layanan Baru' }}
+          </h1>
+        </div>
+        <a href="{{ route('admin.services.index') }}" class="inline-flex items-center gap-1 text-xs font-bold text-on-surface-variant transition hover:text-tertiary">
+          <span class="material-symbols-outlined text-[15px]">arrow_back</span>
+          <span>Kembali</span>
+        </a>
+      </div>
+
+      @if ($errors->any())
+        <div class="mb-6 rounded-2xl border border-error/35 bg-error-container/60 p-4 text-xs text-on-error-container">
+          <ul class="list-disc space-y-1 pl-4">
+            @foreach ($errors->all() as $error)
+              <li>{{ $error }}</li>
             @endforeach
-          </select>
+          </ul>
+        </div>
+      @endif
+
+      <form method="POST" action="{{ $service->exists ? route('admin.services.update', $service) : route('admin.services.store') }}" class="space-y-5">
+        @csrf
+        @if ($service->exists) @method('PUT') @endif
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-primary">Unit / Kategori Utama *</label>
+            <select name="category_id" required class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25">
+              @foreach ($categories as $cat)
+                <option value="{{ $cat->id }}" @selected(old('category_id', $service->category_id) == $cat->id)>{{ $cat->name }}</option>
+              @endforeach
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-primary">Judul Kelompok Kartu *</label>
+            <input
+              type="text"
+              name="card_title"
+              list="cardTitleList"
+              value="{{ old('card_title', $service->card_title) }}"
+              required
+              placeholder="Misal: Jadwal Kuliah & Akreditasi"
+              class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25"
+            />
+            <datalist id="cardTitleList">
+              @foreach ($existingCardTitles as $title)
+                <option value="{{ $title }}">
+              @endforeach
+            </datalist>
+          </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Judul Kelompok Kartu *</label>
-          <input type="text" name="card_title" list="cardTitleList" value="{{ old('card_title', $service->card_title) }}" required
-            placeholder="Misal: Jadwal Kuliah & Akreditasi"
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-          <datalist id="cardTitleList">
-            @foreach ($existingCardTitles as $title)
-              <option value="{{ $title }}">
+          <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-primary">Subjudul Kartu (Keterangan Singkat Kelompok)</label>
+          <input
+            type="text"
+            name="card_subtitle"
+            list="cardSubtitleList"
+            value="{{ old('card_subtitle', $service->card_subtitle) }}"
+            placeholder="Misal: Informasi jadwal perkuliahan aktif serta dokumen sertifikat akreditasi"
+            class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25"
+          />
+          <datalist id="cardSubtitleList">
+            @foreach ($existingCardSubtitles as $subtitle)
+              <option value="{{ $subtitle }}">
             @endforeach
           </datalist>
         </div>
-      </div>
 
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Subjudul Kartu (Keterangan Singkat Kelompok)</label>
-        <input type="text" name="card_subtitle" list="cardSubtitleList" value="{{ old('card_subtitle', $service->card_subtitle) }}"
-          placeholder="Misal: Informasi jadwal perkuliahan aktif serta dokumen sertifikat akreditasi"
-          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-        <datalist id="cardSubtitleList">
-          @foreach ($existingCardSubtitles as $subtitle)
-            <option value="{{ $subtitle }}">
-          @endforeach
-        </datalist>
-      </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-primary">Ikon Kartu</label>
+            <select name="card_icon" class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25">
+              @foreach (['book-open', 'calendar', 'clipboard-check', 'library', 'upload', 'cpu', 'shield-check', 'award'] as $ic)
+                <option value="{{ $ic }}" @selected(old('card_icon', $service->card_icon) === $ic)>{{ $ic }}</option>
+              @endforeach
+            </select>
+          </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Ikon Kartu</label>
-          <select name="card_icon" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
-            @foreach (['book-open', 'calendar', 'clipboard-check', 'library', 'upload', 'cpu', 'shield-check', 'award'] as $ic)
-              <option value="{{ $ic }}" @selected(old('card_icon', $service->card_icon) === $ic)>{{ $ic }}</option>
-            @endforeach
-          </select>
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-primary">Lebar Kartu di Desktop</label>
+            <select name="card_col_span" class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25">
+              <option value="1" @selected(old('card_col_span', $service->card_col_span) == 1)>1 Kolom (Standar)</option>
+              <option value="2" @selected(old('card_col_span', $service->card_col_span) == 2)>2 Kolom (Lebar Penuh)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-primary">Urutan Tampil</label>
+            <input
+              type="number"
+              name="sort_order"
+              value="{{ old('sort_order', $service->sort_order ?? 0) }}"
+              class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25"
+            />
+          </div>
+        </div>
+
+        <hr class="border-outline-variant/25" />
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="sm:col-span-2">
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-primary">Nama Tautan Layanan *</label>
+            <input
+              type="text"
+              name="name"
+              value="{{ old('name', $service->name) }}"
+              required
+              class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25"
+            />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-primary">Jenis Tautan *</label>
+            <select name="link_type" class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25">
+              @foreach (['web' => 'Website', 'form' => 'Google Form', 'sheet' => 'Google Sheets', 'drive-folder' => 'Folder Drive', 'drive-file' => 'Dokumen Drive', 'whatsapp' => 'WhatsApp', 'email' => 'Email', 'instagram' => 'Instagram'] as $val => $lbl)
+                <option value="{{ $val }}" @selected(old('link_type', $service->link_type) === $val)>{{ $lbl }}</option>
+              @endforeach
+            </select>
+          </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Lebar Kartu di Desktop</label>
-          <select name="card_col_span" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
-            <option value="1" @selected(old('card_col_span', $service->card_col_span) == 1)>1 Kolom (Standar)</option>
-            <option value="2" @selected(old('card_col_span', $service->card_col_span) == 2)>2 Kolom (Lebar Penuh)</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Urutan Tampil</label>
-          <input type="number" name="sort_order" value="{{ old('sort_order', $service->sort_order ?? 0) }}"
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-        </div>
-      </div>
-
-      <hr class="border-slate-100" />
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="sm:col-span-2">
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Tautan Layanan *</label>
-          <input type="text" name="name" value="{{ old('name', $service->name) }}" required
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Tautan *</label>
-          <select name="link_type" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
-            @foreach (['web' => 'Website', 'form' => 'Google Form', 'sheet' => 'Google Sheets', 'drive-folder' => 'Folder Drive', 'drive-file' => 'Dokumen Drive', 'whatsapp' => 'WhatsApp', 'email' => 'Email', 'instagram' => 'Instagram'] as $val => $lbl)
-              <option value="{{ $val }}" @selected(old('link_type', $service->link_type) === $val)>{{ $lbl }}</option>
-            @endforeach
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">URL Tujuan *</label>
-        <input type="text" name="url" value="{{ old('url', $service->url) }}" required placeholder="https://..."
-          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-      </div>
-
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Catatan / Keterangan Tautan</label>
-        <input type="text" name="description" value="{{ old('description', $service->description) }}"
-          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-      </div>
-
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Kata Kunci Pencarian (Keywords)</label>
-        <input type="text" name="keywords" value="{{ old('keywords', $service->keywords) }}" placeholder="misal: toefl sertifikasi yudisium jadwal"
-          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
-        <div>
-          <label for="published_at" class="block text-xs font-bold uppercase tracking-wide text-slate-700">
-            Mulai Tayang <span class="font-normal text-slate-400">(Opsional)</span>
-          </label>
+          <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-primary">URL Tujuan *</label>
           <input
-            type="datetime-local"
-            id="published_at"
-            name="published_at"
-            value="{{ old('published_at', isset($service) && $service->published_at ? $service->published_at->format('Y-m-d\TH:i') : '') }}"
-            class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-800"
+            type="text"
+            name="url"
+            value="{{ old('url', $service->url) }}"
+            required
+            placeholder="https://..."
+            class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25"
           />
-          <p class="mt-1 text-[11px] text-slate-500">Kosongkan jika langsung tayang.</p>
-          @error('published_at')
-            <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
-          @enderror
         </div>
 
         <div>
-          <label for="expired_at" class="block text-xs font-bold uppercase tracking-wide text-slate-700">
-            Selesai Tayang <span class="font-normal text-slate-400">(Opsional)</span>
-          </label>
+          <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-primary">Catatan / Keterangan Tautan</label>
           <input
-            type="datetime-local"
-            id="expired_at"
-            name="expired_at"
-            value="{{ old('expired_at', isset($service) && $service->expired_at ? $service->expired_at->format('Y-m-d\TH:i') : '') }}"
-            class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-800"
+            type="text"
+            name="description"
+            value="{{ old('description', $service->description) }}"
+            class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25"
           />
-          <p class="mt-1 text-[11px] text-slate-500">Kosongkan jika tayang tanpa batas waktu.</p>
-          @error('expired_at')
-            <p class="mt-1 text-xs font-semibold text-red-600">{{ $message }}</p>
-          @enderror
         </div>
-      </div>
 
-      <div class="flex flex-wrap gap-6 pt-2">
-        <label class="inline-flex items-center gap-2 text-sm font-semibold text-amber-900">
-          <input type="checkbox" name="is_student_only" value="1" @checked(old('is_student_only', $service->is_student_only)) class="rounded border-slate-300 text-amber-600" />
-          Tandai "Wajib Akun Student"
-        </label>
-        <label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700">
-          <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $service->is_active ?? true)) class="rounded border-slate-300 text-blue-600" />
-          Tampilkan di Portal (Aktif)
-        </label>
-      </div>
+        <div>
+          <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-primary">Kata Kunci Pencarian (Keywords)</label>
+          <input
+            type="text"
+            name="keywords"
+            value="{{ old('keywords', $service->keywords) }}"
+            placeholder="misal: toefl sertifikasi yudisium jadwal"
+            class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25"
+          />
+        </div>
 
-      <div class="pt-4 flex justify-end gap-3">
-        <a href="{{ route('admin.services.index') }}" class="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700">Batal</a>
-        <button type="submit" class="rounded-xl bg-blue-700 px-6 py-2.5 text-sm font-bold text-white shadow hover:bg-blue-600">Simpan Layanan</button>
-      </div>
-    </form>
-  </div>
+        <div class="grid grid-cols-1 gap-4 rounded-2xl border border-outline-variant/25 bg-surface-container p-4 sm:grid-cols-2">
+          <div>
+            <label for="published_at" class="block text-xs font-bold uppercase tracking-wide text-primary">
+              Mulai Tayang <span class="font-normal text-outline">(Opsional)</span>
+            </label>
+            <input
+              type="datetime-local"
+              id="published_at"
+              name="published_at"
+              value="{{ old('published_at', isset($service) && $service->published_at ? $service->published_at->format('Y-m-d\TH:i') : '') }}"
+              class="mt-1.5 w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-3.5 py-2 text-sm text-on-surface focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25"
+            />
+            <p class="mt-1 text-[11px] text-on-surface-variant">Kosongkan jika langsung tayang.</p>
+            @error('published_at')
+              <p class="mt-1 text-xs font-semibold text-error">{{ $message }}</p>
+            @enderror
+          </div>
+
+          <div>
+            <label for="expired_at" class="block text-xs font-bold uppercase tracking-wide text-primary">
+              Selesai Tayang <span class="font-normal text-outline">(Opsional)</span>
+            </label>
+            <input
+              type="datetime-local"
+              id="expired_at"
+              name="expired_at"
+              value="{{ old('expired_at', isset($service) && $service->expired_at ? $service->expired_at->format('Y-m-d\TH:i') : '') }}"
+              class="mt-1.5 w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-3.5 py-2 text-sm text-on-surface focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25"
+            />
+            <p class="mt-1 text-[11px] text-on-surface-variant">Kosongkan jika tayang tanpa batas waktu.</p>
+            @error('expired_at')
+              <p class="mt-1 text-xs font-semibold text-error">{{ $message }}</p>
+            @enderror
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-6 pt-2">
+          <label class="inline-flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-tertiary">
+            <input type="checkbox" name="is_student_only" value="1" @checked(old('is_student_only', $service->is_student_only)) class="h-4 w-4 rounded border-outline-variant bg-surface-container-high text-tertiary focus:ring-tertiary" />
+            <span>Tandai "Wajib Akun Student"</span>
+          </label>
+          <label class="inline-flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-on-surface">
+            <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $service->is_active ?? true)) class="h-4 w-4 rounded border-outline-variant bg-surface-container-high text-primary focus:ring-primary" />
+            <span>Tampilkan di Portal (Aktif)</span>
+          </label>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4">
+          <a href="{{ route('admin.services.index') }}" class="rounded-full border border-outline-variant/35 bg-surface-container-high px-6 py-2.5 text-sm font-semibold text-on-surface-variant transition hover:text-on-surface">Batal</a>
+          <button type="submit" class="rounded-full bg-tertiary px-6 py-2.5 text-sm font-bold text-on-tertiary shadow-[0_4px_16px_rgba(255,185,95,0.25)] transition hover:bg-tertiary-fixed">Simpan Layanan</button>
+        </div>
+      </form>
+    </div>
+  </main>
 </body>
 </html>
