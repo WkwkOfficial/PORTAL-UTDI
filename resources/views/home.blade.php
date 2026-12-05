@@ -41,31 +41,27 @@
   <header class="fixed top-0 left-0 right-0 z-50 border-b border-outline-variant/20 bg-surface/90 backdrop-blur-xl shadow-[0_1px_12px_rgba(0,0,0,0.35)]">
     <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
       <!-- Brand Identity -->
-      <a href="#top" class="group flex shrink-0 items-center gap-2.5 rounded-full border border-outline-variant/25 bg-surface-container-low px-3.5 py-2 transition hover:border-tertiary/50">
-        <span class="flex h-7 w-7 items-center justify-center rounded-full bg-primary/15 text-primary transition-transform group-hover:scale-105">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
-          </svg>
-        </span>
-        <span class="font-headline text-base font-extrabold tracking-tight text-primary sm:text-lg">UTDI</span>
-        <span class="h-4 w-px bg-outline-variant/60"></span>
-        <span class="rounded-full bg-tertiary px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-on-tertiary">Portal Layanan</span>
+      <a href="#top" data-nav-key="beranda" class="group flex shrink-0 items-center gap-2.5 py-1 transition-opacity hover:opacity-95" aria-label="Beranda Portal UTDI">
+        @include('partials.utdi-brand', [
+          'logoClass' => 'h-10 w-10 sm:h-11 sm:w-11',
+          'logoExtraClass' => 'transition-transform group-hover:scale-105',
+          'wordmarkClass' => 'h-6 sm:h-7',
+        ])
       </a>
 
       <!-- Center Capsule Nav -->
-      <nav class="hidden items-center gap-0.5 rounded-full border border-outline-variant/20 bg-surface-container-low p-1.5 lg:flex xl:gap-1" aria-label="Navigasi Utama">
-        <a href="#top" class="rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-on-primary transition-all xl:px-4 xl:text-sm">Beranda</a>
+      <nav id="desktopPrimaryNav" class="hidden items-center gap-0.5 rounded-full border border-outline-variant/20 bg-surface-container-low p-1.5 lg:flex xl:gap-1" aria-label="Navigasi Utama">
+        <a href="#top" data-nav-key="beranda" class="nav-pill rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-on-primary transition-all xl:px-4 xl:text-sm">Beranda</a>
         @if ($announcements->isNotEmpty())
-          <a href="#papan-pengumuman" class="rounded-full px-3 py-1.5 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface xl:px-4 xl:text-sm">Pengumuman</a>
+          <a href="#papan-pengumuman" data-nav-key="pengumuman" class="nav-pill rounded-full px-3 py-1.5 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface xl:px-4 xl:text-sm">Pengumuman</a>
         @endif
-        <a href="#layanan-populer" class="rounded-full px-3 py-1.5 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface xl:px-4 xl:text-sm">Pintasan</a>
-        <a href="#layanan" class="rounded-full px-3 py-1.5 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface xl:px-4 xl:text-sm">Direktori</a>
-        <button type="button" id="navToeflShortcut" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-tertiary transition-all hover:bg-tertiary/15 hover:text-tertiary-fixed xl:gap-2 xl:px-4 xl:text-sm">
-          <span class="h-2 w-2 rounded-full bg-tertiary"></span>
+        <a href="#layanan-populer" data-nav-key="pintasan" class="nav-pill rounded-full px-3 py-1.5 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface xl:px-4 xl:text-sm">Pintasan</a>
+        <a href="#layanan" data-nav-key="direktori" class="nav-pill rounded-full px-3 py-1.5 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface xl:px-4 xl:text-sm">Direktori</a>
+        <button type="button" id="navToeflShortcut" data-nav-key="toefl" class="nav-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-tertiary transition-all hover:bg-tertiary/15 hover:text-tertiary-fixed xl:gap-2 xl:px-4 xl:text-sm">
+          <span class="nav-toefl-dot h-2 w-2 rounded-full bg-tertiary"></span>
           TOEFL &amp; Sertifikasi
         </button>
-        <a href="#kontak-resmi" class="rounded-full px-3 py-1.5 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface xl:px-4 xl:text-sm">Kontak Resmi</a>
+        <a href="#kontak-resmi" data-nav-key="kontak" class="nav-pill rounded-full px-3 py-1.5 text-xs font-semibold text-on-surface-variant transition-all hover:bg-surface-container-high hover:text-on-surface xl:px-4 xl:text-sm">Kontak Resmi</a>
       </nav>
 
       <!-- Right Actions -->
@@ -157,25 +153,10 @@
       <div class="pointer-events-none absolute -right-24 top-1/4 h-[420px] w-[420px] rounded-full bg-tertiary/10 blur-3xl"></div>
 
       <div class="relative z-10 mx-auto flex max-w-7xl flex-col items-center text-center">
-        <!-- Overline Pill Badge -->
-        <div class="mb-6 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-outline-variant/25 bg-surface-container px-4 py-1.5 shadow-sm">
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-tertiary opacity-75"></span>
-            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-tertiary"></span>
-          </span>
-          <span class="text-xs font-medium tracking-wide text-on-surface-variant">
-            Portal Layanan Terpadu Mahasiswa UTDI
-          </span>
-          <span class="text-outline-variant">|</span>
-          <span class="text-xs font-bold text-primary">
-            <span id="heroTotalLinks">0</span> Tautan Aktif
-          </span>
-        </div>
-
         <!-- Headline -->
         <h1 class="max-w-4xl font-display text-3xl font-extrabold leading-tight tracking-tight text-on-surface sm:text-5xl lg:text-[52px]">
           Pusat Tautan &amp; Layanan Mahasiswa Dalam
-          <span class="italic text-tertiary underline decoration-tertiary/40 decoration-wavy decoration-2">Satu Pintu</span>.
+          <span class="italic text-tertiary">Satu Pintu</span>.
         </h1>
 
         <p class="mt-5 mb-9 max-w-2xl text-sm leading-relaxed text-on-surface-variant sm:text-base lg:text-lg">
@@ -250,11 +231,11 @@
         </div>
 
         <!-- Mobile Quick Nav Pills (visible < lg) -->
-        <div class="mt-6 flex w-full items-center justify-center gap-2 overflow-x-auto pb-1 no-scrollbar lg:hidden">
-          <a href="#layanan-populer" class="shrink-0 rounded-full border border-outline-variant/25 bg-surface-container-low px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant">Pintasan</a>
-          <a href="#layanan" class="shrink-0 rounded-full border border-outline-variant/25 bg-surface-container-low px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant">Direktori</a>
-          <button type="button" id="mobileToeflShortcut" class="shrink-0 rounded-full border border-tertiary/40 bg-tertiary/10 px-3.5 py-1.5 text-xs font-semibold text-tertiary">TOEFL &amp; Sertifikasi</button>
-          <a href="#kontak-resmi" class="shrink-0 rounded-full border border-outline-variant/25 bg-surface-container-low px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant">Kontak Resmi</a>
+        <div id="mobilePrimaryNav" class="mt-6 flex w-full items-center justify-center gap-2 overflow-x-auto pb-1 no-scrollbar lg:hidden">
+          <a href="#layanan-populer" data-mobile-nav-key="pintasan" class="mobile-nav-pill shrink-0 rounded-full border border-outline-variant/25 bg-surface-container-low px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant transition-all">Pintasan</a>
+          <a href="#layanan" data-mobile-nav-key="direktori" class="mobile-nav-pill shrink-0 rounded-full border border-outline-variant/25 bg-surface-container-low px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant transition-all">Direktori</a>
+          <button type="button" id="mobileToeflShortcut" data-mobile-nav-key="toefl" class="mobile-nav-pill shrink-0 rounded-full border border-tertiary/40 bg-tertiary/10 px-3.5 py-1.5 text-xs font-semibold text-tertiary transition-all">TOEFL &amp; Sertifikasi</button>
+          <a href="#kontak-resmi" data-mobile-nav-key="kontak" class="mobile-nav-pill shrink-0 rounded-full border border-outline-variant/25 bg-surface-container-low px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant transition-all">Kontak Resmi</a>
         </div>
       </div>
     </section>
@@ -459,8 +440,11 @@
   <footer class="mt-auto w-full border-t border-outline-variant/20 bg-surface-container-lowest py-10 text-on-surface-variant">
     <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-12 lg:px-8">
       <div class="space-y-3 lg:col-span-5">
-        <div class="flex items-center gap-2">
-          <span class="font-headline text-xl font-extrabold text-primary">UTDI</span>
+        <div class="flex items-center gap-2.5">
+          @include('partials.utdi-brand', [
+            'logoClass' => 'h-9 w-9',
+            'wordmarkClass' => 'h-5',
+          ])
           <span class="rounded-full bg-tertiary px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-on-tertiary">Portal Mahasiswa</span>
         </div>
         <p class="max-w-md text-xs leading-relaxed text-on-surface-variant sm:text-sm">
@@ -474,11 +458,11 @@
         <ul class="space-y-2 text-xs sm:text-sm">
           <li class="flex items-center gap-2">
             <span class="material-symbols-outlined text-[16px] text-tertiary">arrow_forward</span>
-            <a href="#layanan-populer" class="transition-colors hover:text-on-surface">Pintasan Layanan Prioritas</a>
+            <a href="#layanan-populer" data-nav-key="pintasan" class="transition-colors hover:text-on-surface">Pintasan Layanan Prioritas</a>
           </li>
           <li class="flex items-center gap-2">
             <span class="material-symbols-outlined text-[16px] text-tertiary">arrow_forward</span>
-            <a href="#layanan" class="transition-colors hover:text-on-surface">Direktori Lengkap Layanan</a>
+            <a href="#layanan" data-nav-key="direktori" class="transition-colors hover:text-on-surface">Direktori Lengkap Layanan</a>
           </li>
           <li class="flex items-center gap-2">
             <span class="material-symbols-outlined text-[16px] text-tertiary">arrow_forward</span>
@@ -486,7 +470,7 @@
           </li>
           <li class="flex items-center gap-2">
             <span class="material-symbols-outlined text-[16px] text-tertiary">arrow_forward</span>
-            <a href="#kontak-resmi" class="transition-colors hover:text-on-surface">Kontak Resmi Kampus</a>
+            <a href="#kontak-resmi" data-nav-key="kontak" class="transition-colors hover:text-on-surface">Kontak Resmi Kampus</a>
           </li>
         </ul>
       </div>
@@ -497,7 +481,7 @@
           Kelola daftar tautan layanan dan jadwal tayang melalui dashboard pengelola portal.
         </p>
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
-          <a href="#top" class="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/30 bg-surface-container px-4 py-2 text-xs font-semibold text-on-surface transition hover:border-primary/50 hover:bg-surface-container-high">
+          <a href="#top" data-nav-key="beranda" class="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/30 bg-surface-container px-4 py-2 text-xs font-semibold text-on-surface transition hover:border-primary/50 hover:bg-surface-container-high">
             <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
             Kembali ke Atas
           </a>
@@ -770,10 +754,100 @@
     const focusSearchBtn = document.getElementById('focusSearchBtn');
     const navToeflShortcut = document.getElementById('navToeflShortcut');
     const mobileToeflShortcut = document.getElementById('mobileToeflShortcut');
-    const heroTotalLinks = document.getElementById('heroTotalLinks');
+    const desktopNavEl = document.getElementById('desktopPrimaryNav');
+    const mobileNavEl = document.getElementById('mobilePrimaryNav');
 
-    const totalLinksAll = SERVICE_CARDS.reduce((sum, card) => sum + card.links.length, 0);
-    if (heroTotalLinks) heroTotalLinks.textContent = String(totalLinksAll);
+    function setActiveNav(key) {
+      if (desktopNavEl) {
+        desktopNavEl.querySelectorAll('.nav-pill[data-nav-key]').forEach((item) => {
+          const isActive = item.dataset.navKey === key;
+          const isToefl = item.dataset.navKey === 'toefl';
+          const dot = item.querySelector('.nav-toefl-dot');
+
+          item.classList.remove(
+            'bg-primary',
+            'text-on-primary',
+            'font-bold',
+            'font-semibold',
+            'text-on-surface-variant',
+            'hover:bg-surface-container-high',
+            'hover:text-on-surface',
+            'text-tertiary',
+            'hover:bg-tertiary/15',
+            'hover:text-tertiary-fixed',
+          );
+
+          if (isActive) {
+            item.classList.add('bg-primary', 'font-bold', 'text-on-primary');
+            item.setAttribute('aria-current', 'page');
+            if (dot) {
+              dot.classList.remove('bg-tertiary');
+              dot.classList.add('bg-on-primary');
+            }
+          } else if (isToefl) {
+            item.classList.add('font-semibold', 'text-tertiary', 'hover:bg-tertiary/15', 'hover:text-tertiary-fixed');
+            item.removeAttribute('aria-current');
+            if (dot) {
+              dot.classList.remove('bg-on-primary');
+              dot.classList.add('bg-tertiary');
+            }
+          } else {
+            item.classList.add('font-semibold', 'text-on-surface-variant', 'hover:bg-surface-container-high', 'hover:text-on-surface');
+            item.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      if (mobileNavEl) {
+        mobileNavEl.querySelectorAll('.mobile-nav-pill[data-mobile-nav-key]').forEach((item) => {
+          const isActive = item.dataset.mobileNavKey === key;
+          const isToefl = item.dataset.mobileNavKey === 'toefl';
+
+          item.classList.remove(
+            'border-primary',
+            'bg-primary',
+            'font-bold',
+            'text-on-primary',
+            'border-outline-variant/25',
+            'bg-surface-container-low',
+            'font-semibold',
+            'text-on-surface-variant',
+            'border-tertiary/40',
+            'bg-tertiary/10',
+            'text-tertiary',
+          );
+
+          if (isActive) {
+            item.classList.add('border-primary', 'bg-primary', 'font-bold', 'text-on-primary');
+          } else if (isToefl) {
+            item.classList.add('border-tertiary/40', 'bg-tertiary/10', 'font-semibold', 'text-tertiary');
+          } else {
+            item.classList.add('border-outline-variant/25', 'bg-surface-container-low', 'font-semibold', 'text-on-surface-variant');
+          }
+        });
+      }
+    }
+
+    document.querySelectorAll('[data-nav-key]').forEach((el) => {
+      el.addEventListener('click', () => {
+        setActiveNav(el.dataset.navKey);
+      });
+    });
+
+    document.querySelectorAll('[data-mobile-nav-key]').forEach((el) => {
+      el.addEventListener('click', () => {
+        setActiveNav(el.dataset.mobileNavKey);
+      });
+    });
+
+    const hashNavMap = {
+      '#top': 'beranda',
+      '#papan-pengumuman': 'pengumuman',
+      '#layanan-populer': 'pintasan',
+      '#layanan': 'direktori',
+      '#kontak-resmi': 'kontak',
+    };
+    setActiveNav(hashNavMap[window.location.hash] || 'beranda');
 
     // =========================================================================
     // PINTASAN POPULER (4 VIBRANT BENTO CARDS FROM REAL PORTAL DATA)

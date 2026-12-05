@@ -1,10 +1,13 @@
 <header class="sticky top-0 z-40 border-b border-outline-variant/20 bg-surface/90 backdrop-blur-xl">
   <div class="mx-auto flex {{ $maxWidth ?? 'max-w-7xl' }} flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
-    <div class="flex items-center gap-2.5 rounded-full border border-outline-variant/25 bg-surface-container-low px-3.5 py-1.5">
-      <span class="font-headline text-sm font-extrabold tracking-wide text-primary sm:text-base">UTDI</span>
+    <a href="{{ route('admin.services.index') }}" class="flex items-center gap-2.5 py-1 transition-opacity hover:opacity-95">
+      @include('partials.utdi-brand', [
+        'logoClass' => 'h-9 w-9 sm:h-10 sm:w-10',
+        'wordmarkClass' => 'h-5 sm:h-6',
+      ])
       <span class="h-4 w-px bg-outline-variant/60"></span>
       <span class="rounded-full bg-tertiary px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-on-tertiary">Admin Portal</span>
-    </div>
+    </a>
 
     <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
       @if (!empty($showIndexLinks))
