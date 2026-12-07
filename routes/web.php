@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\Admin\PasswordController;
 use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
+use App\Http\Middleware\EnsureSuperAdmin;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -18,7 +20,11 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::patch('services/{service}/restore', [ServiceController::class, 'restore'])
         ->withTrashed()
         ->name('services.restore');
-    // Di dalam grup Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () { ... });
+
+    Route::middleware(EnsureSuperAdmin::class)->group(function () {
+        Route::resource('users', UserController::class)->except(['show']);
+    });
+
     Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
     Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
 });

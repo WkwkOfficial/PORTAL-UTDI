@@ -18,7 +18,7 @@
       </div>
       <h1 class="font-headline text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl">Login Admin UTDI</h1>
       <p class="mt-1.5 text-xs leading-relaxed text-on-surface-variant sm:text-sm">
-        Masuk untuk mengelola tautan layanan &amp; informasi mahasiswa
+        Masuk dengan akun divisi atau super admin untuk mengelola tautan layanan mahasiswa
       </p>
     </div>
 
@@ -37,7 +37,8 @@
           id="email"
           type="email"
           name="email"
-          value="{{ old('email', 'admin@utdi.ac.id') }}"
+          value="{{ old('email') }}"
+          placeholder="contoh: akademik@utdi.ac.id / admin@utdi.ac.id"
           required
           autofocus
           class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-3 text-sm text-on-surface placeholder:text-outline transition focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/30"

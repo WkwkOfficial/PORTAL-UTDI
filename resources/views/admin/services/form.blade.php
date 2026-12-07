@@ -41,11 +41,19 @@
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-primary">Unit / Kategori Utama *</label>
-            <select name="category_id" required class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25">
-              @foreach ($categories as $cat)
-                <option value="{{ $cat->id }}" @selected(old('category_id', $service->category_id) == $cat->id)>{{ $cat->name }}</option>
-              @endforeach
-            </select>
+            @if (auth()->user()->isSuperAdmin())
+              <select name="category_id" required class="w-full rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25">
+                @foreach ($categories as $cat)
+                  <option value="{{ $cat->id }}" @selected(old('category_id', $service->category_id) == $cat->id)>{{ $cat->name }}</option>
+                @endforeach
+              </select>
+            @else
+              <input type="hidden" name="category_id" value="{{ auth()->user()->category_id }}" />
+              <div class="flex items-center justify-between rounded-2xl border border-outline-variant/35 bg-surface-container px-4 py-2.5 text-sm font-semibold text-on-surface">
+                <span>{{ auth()->user()->category?->name }}</span>
+                <span class="rounded-full bg-tertiary/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-tertiary">Terkunci Divisi</span>
+              </div>
+            @endif
           </div>
 
           <div>
