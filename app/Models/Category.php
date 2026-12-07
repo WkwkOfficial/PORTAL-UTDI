@@ -18,4 +18,9 @@ class Category extends Model
     {
         return $this->hasMany(Announcement::class);
     }
+
+    public function users(): HasMany
+    {
+        return $this->hasMany(User::class);
+    }
 }

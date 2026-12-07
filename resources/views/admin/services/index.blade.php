@@ -11,13 +11,24 @@
 
   <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
     <!-- Title Row -->
+    @php
+      $currentAdmin = auth()->user();
+      $isSuperAdmin = $currentAdmin && $currentAdmin->isSuperAdmin();
+    @endphp
     <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
       <div>
-        <span class="mb-2 inline-flex items-center gap-1.5 rounded-full border border-outline-variant/20 bg-surface-container px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
-          Manajemen Tautan
-        </span>
+        <div class="mb-2 flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-outline-variant/20 bg-surface-container px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+            Manajemen Tautan
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-tertiary/30 bg-tertiary/10 px-3 py-1 text-[11px] font-bold text-tertiary">
+            {{ $currentAdmin?->divisionLabel() }}
+          </span>
+        </div>
         <h1 class="font-headline text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl">Daftar Tautan Layanan Mahasiswa</h1>
-        <p class="mt-1 text-xs text-on-surface-variant sm:text-sm">Tambah, ubah, jadwalkan, atau atur status Wajib Akun Student untuk setiap tautan.</p>
+        <p class="mt-1 text-xs text-on-surface-variant sm:text-sm">
+          {{ $isSuperAdmin ? 'Kelola tautan layanan seluruh unit/divisi, jadwal tayang, serta akun pengelola divisi.' : 'Tambah, ubah, jadwalkan, atau atur tautan layanan khusus untuk divisi ' . ($currentAdmin?->category?->name ?? '-') . '.' }}
+        </p>
       </div>
 
       <a href="{{ route('admin.services.create') }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-tertiary px-5 py-2.5 text-sm font-bold text-on-tertiary shadow-[0_4px_18px_rgba(255,185,95,0.25)] transition hover:bg-tertiary-fixed">
@@ -64,17 +75,19 @@
         placeholder="Cari nama layanan atau kartu..."
         class="flex-1 rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface placeholder:text-outline focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25"
       />
-      <select
-        name="category_id"
-        class="rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25"
-      >
-        <option value="">Semua Unit / Kategori</option>
-        @foreach ($categories as $cat)
-          <option value="{{ $cat->id }}" @selected(request('category_id') == $cat->id)>{{ $cat->name }}</option>
-        @endforeach
-      </select>
+      @if ($isSuperAdmin)
+        <select
+          name="category_id"
+          class="rounded-2xl border border-outline-variant/35 bg-surface-container-high px-4 py-2.5 text-sm text-on-surface focus:border-tertiary focus:outline-none focus:ring-2 focus:ring-tertiary/25"
+        >
+          <option value="">Semua Unit / Kategori</option>
+          @foreach ($categories as $cat)
+            <option value="{{ $cat->id }}" @selected(request('category_id') == $cat->id)>{{ $cat->name }}</option>
+          @endforeach
+        </select>
+      @endif
       <button type="submit" class="rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary transition hover:bg-primary-fixed">Filter</button>
-      @if (request()->hasAny(['q', 'category_id']))
+      @if (request()->filled('q') || ($isSuperAdmin && request()->filled('category_id')))
         <a href="{{ route('admin.services.index', $status === 'trashed' ? ['status' => 'trashed'] : []) }}" class="rounded-full border border-outline-variant/30 bg-surface-container-high px-5 py-2.5 text-center text-sm font-semibold text-on-surface-variant transition hover:text-on-surface">Reset</a>
       @endif
     </form>

@@ -2,7 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Category;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class AdminSeeder extends Seeder
@@ -12,6 +13,53 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $this->call(CategorySeeder::class);
+
+        $defaultPassword = env('ADMIN_DEFAULT_PASSWORD', 'AdminUtdi2026!');
+
+        $accounts = [
+            [
+                'name' => 'Super Admin UTDI',
+                'email' => 'admin@utdi.ac.id',
+                'role' => User::ROLE_SUPER_ADMIN,
+                'category_slug' => null,
+            ],
+            [
+                'name' => 'Admin Akademik',
+                'email' => 'akademik@utdi.ac.id',
+                'role' => User::ROLE_DIVISION_ADMIN,
+                'category_slug' => 'akademik',
+            ],
+            [
+                'name' => 'Admin Perpustakaan',
+                'email' => 'perpus@utdi.ac.id',
+                'role' => User::ROLE_DIVISION_ADMIN,
+                'category_slug' => 'perpustakaan',
+            ],
+            [
+                'name' => 'Admin UPT Lab & Sertifikasi',
+                'email' => 'uptlab@utdi.ac.id',
+                'role' => User::ROLE_DIVISION_ADMIN,
+                'category_slug' => 'upt-lab-sertifikasi',
+            ],
+        ];
+
+        $categoriesBySlug = Category::all()->keyBy('slug');
+
+        foreach ($accounts as $account) {
+            $categoryId = $account['category_slug']
+                ? $categoriesBySlug->get($account['category_slug'])?->id
+                : null;
+
+            User::firstOrCreate(
+                ['email' => $account['email']],
+                [
+                    'name' => $account['name'],
+                    'password' => $defaultPassword,
+                    'role' => $account['role'],
+                    'category_id' => $categoryId,
+                ]
+            );
+        }
     }
 }
