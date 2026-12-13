@@ -3,6 +3,8 @@
 node_modules
 vendor
 .env
+.env.docker
+public/build
 storage/*.key
 storage/logs/*.log
 database/database.sqlite
