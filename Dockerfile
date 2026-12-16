@@ -1,4 +1,7 @@
-FROM php:8.3-fpm-alpine
+# ---------------------------------------------------------------------------
+# PHP runtime — Laravel 12 REST API + Sanctum
+# ---------------------------------------------------------------------------
+FROM php:8.5-fpm-alpine
 
 RUN apk add --no-cache \
     nginx \
@@ -6,12 +9,10 @@ RUN apk add --no-cache \
     bash \
     git \
     curl \
-    libpng-dev \
+    unzip \
     libzip-dev \
-    oniguruma-dev \
-    sqlite-dev \
-    mysql-client \
-    && docker-php-ext-install pdo pdo_mysql pdo_sqlite mbstring zip gd opcache
+    mariadb-client \
+    && docker-php-ext-install pdo_mysql zip
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 

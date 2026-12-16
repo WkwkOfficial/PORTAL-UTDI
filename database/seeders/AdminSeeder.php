@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Category;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use RuntimeException;
 
 class AdminSeeder extends Seeder
 {
@@ -15,7 +16,13 @@ class AdminSeeder extends Seeder
     {
         $this->call(CategorySeeder::class);
 
-        $defaultPassword = env('ADMIN_DEFAULT_PASSWORD', 'AdminUtdi2026!');
+        $defaultPassword = (string) config('portal.admin_default_password');
+
+        if ($defaultPassword === '') {
+            throw new RuntimeException(
+                'ADMIN_DEFAULT_PASSWORD belum diisi. Set dulu di .env sebelum menjalankan seeder.'
+            );
+        }
 
         $accounts = [
             [
