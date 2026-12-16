@@ -6,126 +6,92 @@ use App\Models\Category;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class ServiceSoftDeleteTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_soft_deleting_service_hides_it_from_home_and_active_admin_list(): void
+    private function createService(string $name = 'Portal KRS'): Service
     {
-        $user = User::factory()->create();
-        $category = Category::create([
-            'name' => 'Akademik',
-            'slug' => 'akademik',
-            'description' => 'Layanan akademik',
-        ]);
+        $category = Category::firstOrCreate(
+            ['slug' => 'akademik'],
+            [
+                'name' => 'Akademik',
+                'description' => 'Layanan akademik',
+            ],
+        );
 
-        $service = Service::create([
+        return Service::create([
             'category_id' => $category->id,
             'card_title' => 'Kartu Akademik',
             'card_subtitle' => 'Subjudul',
             'card_icon' => 'book-open',
             'card_col_span' => 1,
-            'name' => 'Portal KRS',
-            'description' => 'Isi KRS',
+            'name' => $name,
+            'description' => 'Isi layanan',
             'url' => 'https://example.com/krs',
             'link_type' => 'web',
             'is_active' => true,
             'is_student_only' => false,
             'sort_order' => 1,
         ]);
+    }
 
-        $this->get('/')
+    public function test_soft_deleting_service_hides_it_from_portal_and_active_admin_list(): void
+    {
+        $user = User::factory()->superAdmin()->create();
+        $service = $this->createService();
+
+        $this->getJson('/api/v1/portal')
             ->assertOk()
             ->assertSee('Portal KRS');
 
-        $this->actingAs($user)
-            ->delete(route('admin.services.destroy', $service))
-            ->assertRedirect(route('admin.services.index'));
+        Sanctum::actingAs($user);
 
+        $this->deleteJson("/api/v1/admin/services/{$service->id}")->assertOk();
         $this->assertSoftDeleted('services', ['id' => $service->id]);
 
-        $this->get('/')
+        $this->getJson('/api/v1/portal')
             ->assertOk()
             ->assertDontSee('Portal KRS');
 
-        $this->actingAs($user)
-            ->get(route('admin.services.index'))
+        $this->getJson('/api/v1/admin/services')
             ->assertOk()
-            ->assertDontSee('Portal KRS');
+            ->assertJsonCount(0, 'data')
+            ->assertJsonPath('meta.trashed_count', 1);
     }
 
     public function test_admin_can_view_trashed_services_and_restore_them(): void
     {
-        $user = User::factory()->create();
-        $category = Category::create([
-            'name' => 'Perpustakaan',
-            'slug' => 'perpustakaan',
-            'description' => 'Layanan perpustakaan',
-        ]);
-
-        $service = Service::create([
-            'category_id' => $category->id,
-            'card_title' => 'Kartu Perpus',
-            'card_subtitle' => 'Subjudul',
-            'card_icon' => 'book-open',
-            'card_col_span' => 1,
-            'name' => 'Katalog Buku',
-            'description' => 'Cari buku',
-            'url' => 'https://example.com/katalog',
-            'link_type' => 'web',
-            'is_active' => true,
-            'is_student_only' => false,
-            'sort_order' => 1,
-        ]);
-
+        $user = User::factory()->superAdmin()->create();
+        $service = $this->createService('Katalog Buku');
         $service->delete();
 
-        $this->actingAs($user)
-            ->get(route('admin.services.index', ['status' => 'trashed']))
+        Sanctum::actingAs($user);
+
+        $this->getJson('/api/v1/admin/services?status=trashed')
             ->assertOk()
-            ->assertSee('Katalog Buku')
-            ->assertSee('Pulihkan');
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.name', 'Katalog Buku')
+            ->assertJsonPath('meta.trashed_count', 1);
 
-        $this->actingAs($user)
-            ->patch(route('admin.services.restore', $service))
-            ->assertRedirect(route('admin.services.index', ['status' => 'trashed']));
-
+        $this->postJson("/api/v1/admin/services/{$service->id}/restore")->assertOk();
         $this->assertNotSoftDeleted('services', ['id' => $service->id]);
 
-        $this->get('/')
+        $this->getJson('/api/v1/portal')
             ->assertOk()
             ->assertSee('Katalog Buku');
     }
 
     public function test_guest_cannot_restore_trashed_service(): void
     {
-        $category = Category::create([
-            'name' => 'Laboratorium',
-            'slug' => 'laboratorium',
-            'description' => 'Layanan lab',
-        ]);
-
-        $service = Service::create([
-            'category_id' => $category->id,
-            'card_title' => 'Kartu Lab',
-            'card_subtitle' => 'Subjudul',
-            'card_icon' => 'book-open',
-            'card_col_span' => 1,
-            'name' => 'Jadwal Lab',
-            'description' => 'Lihat jadwal',
-            'url' => 'https://example.com/lab',
-            'link_type' => 'web',
-            'is_active' => true,
-            'is_student_only' => false,
-            'sort_order' => 1,
-        ]);
-
+        $service = $this->createService('Jadwal Lab');
         $service->delete();
 
-        $this->patch(route('admin.services.restore', $service))
-            ->assertRedirect(route('login'));
+        $this->postJson("/api/v1/admin/services/{$service->id}/restore")
+            ->assertUnauthorized();
 
         $this->assertSoftDeleted('services', ['id' => $service->id]);
     }

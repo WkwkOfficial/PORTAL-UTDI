@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     // ---------------------------------------------------------------------
-    // Publik — data portal untuk konsumen frontend (Blade/Nuxt/mobile).
+    // Publik — data portal untuk konsumen frontend (Nuxt web/mobile).
     // ---------------------------------------------------------------------
     Route::get('portal', [PortalController::class, 'index'])->name('api.portal');
     Route::get('categories', [PortalController::class, 'categories'])->name('api.categories');

@@ -8,6 +8,7 @@ use App\Models\User;
 use Database\Seeders\AdminSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class DivisionAccessTest extends TestCase
@@ -69,6 +70,23 @@ class DivisionAccessTest extends TestCase
         ]);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
+    private function servicePayload(int $categoryId, array $overrides = []): array
+    {
+        return array_merge([
+            'category_id' => $categoryId,
+            'card_title' => 'Kartu Akademik',
+            'card_icon' => 'book-open',
+            'card_col_span' => 1,
+            'name' => 'Jadwal Yudisium Baru',
+            'url' => 'https://example.com/yudisium',
+            'link_type' => 'form',
+            'is_active' => true,
+        ], $overrides);
+    }
+
     public function test_admin_seeder_creates_super_admin_and_each_division_account(): void
     {
         $this->seed(AdminSeeder::class);
@@ -105,109 +123,75 @@ class DivisionAccessTest extends TestCase
         $akademikAdmin = User::factory()->divisionAdmin($this->akademik)->create();
         $this->perpusService->delete();
 
-        $this->actingAs($akademikAdmin)
-            ->get(route('admin.services.index', ['category_id' => $this->perpus->id]))
-            ->assertOk()
-            ->assertSee('Portal KRS Akademik')
-            ->assertDontSee('Katalog OPAC Perpus');
+        Sanctum::actingAs($akademikAdmin);
 
-        $this->actingAs($akademikAdmin)
-            ->get(route('admin.services.index', ['status' => 'trashed']))
+        $this->getJson('/api/v1/admin/services?category_id='.$this->perpus->id)
             ->assertOk()
-            ->assertDontSee('Katalog OPAC Perpus');
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $this->akademikService->id)
+            ->assertJsonMissing(['id' => $this->perpusService->id]);
 
-        $this->actingAs($akademikAdmin)
-            ->get(route('admin.services.create'))
+        $this->getJson('/api/v1/admin/services?status=trashed')
             ->assertOk()
-            ->assertSee('Kartu Akademik')
-            ->assertDontSee('Kartu Perpustakaan');
+            ->assertJsonCount(0, 'data')
+            ->assertJsonPath('meta.trashed_count', 0);
+
+        $this->getJson('/api/v1/admin/meta')
+            ->assertOk()
+            ->assertJsonCount(1, 'data.categories')
+            ->assertJsonPath('data.categories.0.id', $this->akademik->id)
+            ->assertJsonPath('data.existing_card_titles', ['Kartu Akademik']);
     }
 
     public function test_division_admin_can_manage_own_division_but_is_forbidden_from_other_divisions(): void
     {
         $akademikAdmin = User::factory()->divisionAdmin($this->akademik)->create();
 
-        // Can create inside own division
-        $this->actingAs($akademikAdmin)
-            ->post(route('admin.services.store'), [
-                'category_id' => $this->akademik->id,
-                'card_title' => 'Kartu Akademik',
-                'card_icon' => 'book-open',
-                'card_col_span' => 1,
-                'name' => 'Jadwal Yudisium Baru',
-                'url' => 'https://example.com/yudisium',
-                'link_type' => 'form',
-                'is_active' => 1,
-            ])
-            ->assertRedirect(route('admin.services.index'));
+        Sanctum::actingAs($akademikAdmin);
+
+        $this->postJson('/api/v1/admin/services', $this->servicePayload($this->akademik->id))
+            ->assertCreated()
+            ->assertJsonPath('data.category_id', $this->akademik->id);
 
         $this->assertDatabaseHas('services', [
             'name' => 'Jadwal Yudisium Baru',
             'category_id' => $this->akademik->id,
         ]);
 
-        // Cannot create into another division
-        $this->actingAs($akademikAdmin)
-            ->post(route('admin.services.store'), [
-                'category_id' => $this->perpus->id,
-                'card_title' => 'Kartu Perpustakaan',
-                'card_icon' => 'library',
-                'card_col_span' => 1,
-                'name' => 'Link Ilegal Perpus',
-                'url' => 'https://example.com/ilegal',
-                'link_type' => 'web',
-                'is_active' => 1,
-            ])
-            ->assertForbidden();
+        $this->postJson('/api/v1/admin/services', $this->servicePayload($this->perpus->id, [
+            'name' => 'Link Paksa Divisi Sendiri',
+        ]))
+            ->assertCreated()
+            ->assertJsonPath('data.category_id', $this->akademik->id);
 
-        $this->assertDatabaseMissing('services', ['name' => 'Link Ilegal Perpus']);
+        $this->assertDatabaseMissing('services', ['name' => 'Link Paksa Divisi Sendiri', 'category_id' => $this->perpus->id]);
 
-        // Cannot edit, update, reassign, delete, or restore another division's service
-        $this->actingAs($akademikAdmin)
-            ->get(route('admin.services.edit', $this->perpusService))
-            ->assertForbidden();
+        $this->getJson("/api/v1/admin/services/{$this->perpusService->id}")->assertForbidden();
 
-        $this->actingAs($akademikAdmin)
-            ->put(route('admin.services.update', $this->perpusService), [
-                'category_id' => $this->perpus->id,
-                'card_title' => 'Diubah',
-                'card_icon' => 'library',
-                'card_col_span' => 1,
-                'name' => 'Diubah Akademik',
-                'url' => 'https://example.com/hack',
-                'link_type' => 'web',
-            ])
-            ->assertForbidden();
+        $this->putJson("/api/v1/admin/services/{$this->perpusService->id}", $this->servicePayload($this->perpus->id, [
+            'name' => 'Diubah Akademik',
+        ]))->assertForbidden();
 
-        $this->actingAs($akademikAdmin)
-            ->put(route('admin.services.update', $this->akademikService), [
-                'category_id' => $this->perpus->id,
-                'card_title' => 'Kartu Akademik',
-                'card_icon' => 'book-open',
-                'card_col_span' => 1,
-                'name' => 'Dipindah Divisi',
-                'url' => 'https://example.com/krs',
-                'link_type' => 'web',
-            ])
-            ->assertForbidden();
+        $this->putJson("/api/v1/admin/services/{$this->akademikService->id}", $this->servicePayload($this->perpus->id, [
+            'name' => 'Dipindah Divisi',
+        ]))->assertForbidden();
 
         $this->assertDatabaseHas('services', [
             'id' => $this->akademikService->id,
             'category_id' => $this->akademik->id,
         ]);
 
-        $this->actingAs($akademikAdmin)
-            ->delete(route('admin.services.destroy', $this->perpusService))
-            ->assertForbidden();
-
+        $this->deleteJson("/api/v1/admin/services/{$this->perpusService->id}")->assertForbidden();
         $this->assertNotSoftDeleted('services', ['id' => $this->perpusService->id]);
 
+        $this->deleteJson("/api/v1/admin/services/{$this->akademikService->id}")->assertOk();
+        $this->assertSoftDeleted('services', ['id' => $this->akademikService->id]);
+
+        $this->postJson("/api/v1/admin/services/{$this->akademikService->id}/restore")->assertOk();
+        $this->assertNotSoftDeleted('services', ['id' => $this->akademikService->id]);
+
         $this->perpusService->delete();
-
-        $this->actingAs($akademikAdmin)
-            ->patch(route('admin.services.restore', $this->perpusService))
-            ->assertForbidden();
-
+        $this->postJson("/api/v1/admin/services/{$this->perpusService->id}/restore")->assertForbidden();
         $this->assertSoftDeleted('services', ['id' => $this->perpusService->id]);
     }
 
@@ -218,9 +202,9 @@ class DivisionAccessTest extends TestCase
             'category_id' => null,
         ]);
 
-        $this->actingAs($unassigned)
-            ->get(route('admin.services.index'))
-            ->assertForbidden();
+        Sanctum::actingAs($unassigned);
+
+        $this->getJson('/api/v1/admin/services')->assertForbidden();
     }
 
     public function test_division_admin_cannot_access_user_management_while_super_admin_can(): void
@@ -228,38 +212,32 @@ class DivisionAccessTest extends TestCase
         $akademikAdmin = User::factory()->divisionAdmin($this->akademik)->create();
         $superAdmin = User::factory()->superAdmin()->create();
 
-        // Division admin blocked from all user management endpoints
-        $this->actingAs($akademikAdmin)
-            ->get(route('admin.users.index'))
-            ->assertForbidden();
+        Sanctum::actingAs($akademikAdmin);
 
-        $this->actingAs($akademikAdmin)
-            ->post(route('admin.users.store'), [
-                'name' => 'Hacker',
-                'email' => 'hacker@utdi.ac.id',
-                'role' => User::ROLE_SUPER_ADMIN,
-                'password' => 'Password123!',
-                'password_confirmation' => 'Password123!',
-            ])
-            ->assertForbidden();
+        $this->getJson('/api/v1/admin/users')->assertForbidden();
 
-        // Super admin can view all services & manage division accounts
-        $this->actingAs($superAdmin)
-            ->get(route('admin.services.index'))
+        $this->postJson('/api/v1/admin/users', [
+            'name' => 'Hacker',
+            'email' => 'hacker@utdi.ac.id',
+            'role' => User::ROLE_SUPER_ADMIN,
+            'password' => 'Password123!',
+            'password_confirmation' => 'Password123!',
+        ])->assertForbidden();
+
+        Sanctum::actingAs($superAdmin);
+
+        $this->getJson('/api/v1/admin/services')
             ->assertOk()
-            ->assertSee('Portal KRS Akademik')
-            ->assertSee('Katalog OPAC Perpus');
+            ->assertJsonCount(2, 'data');
 
-        $this->actingAs($superAdmin)
-            ->post(route('admin.users.store'), [
-                'name' => 'Staff Perpus 2',
-                'email' => 'perpus2@utdi.ac.id',
-                'role' => User::ROLE_DIVISION_ADMIN,
-                'category_id' => $this->perpus->id,
-                'password' => 'PerpusBaru2026!',
-                'password_confirmation' => 'PerpusBaru2026!',
-            ])
-            ->assertRedirect(route('admin.users.index'));
+        $this->postJson('/api/v1/admin/users', [
+            'name' => 'Staff Perpus 2',
+            'email' => 'perpus2@utdi.ac.id',
+            'role' => User::ROLE_DIVISION_ADMIN,
+            'category_id' => $this->perpus->id,
+            'password' => 'PerpusBaru2026!',
+            'password_confirmation' => 'PerpusBaru2026!',
+        ])->assertCreated();
 
         $created = User::where('email', 'perpus2@utdi.ac.id')->first();
         $this->assertNotNull($created);
@@ -267,28 +245,22 @@ class DivisionAccessTest extends TestCase
         $this->assertSame($this->perpus->id, $created->category_id);
         $this->assertTrue(Hash::check('PerpusBaru2026!', $created->password));
 
-        // Super admin can update account division
-        $this->actingAs($superAdmin)
-            ->put(route('admin.users.update', $created), [
-                'name' => 'Staff Akademik 2',
-                'email' => 'perpus2@utdi.ac.id',
-                'role' => User::ROLE_DIVISION_ADMIN,
-                'category_id' => $this->akademik->id,
-            ])
-            ->assertRedirect(route('admin.users.index'));
+        $this->putJson("/api/v1/admin/users/{$created->id}", [
+            'name' => 'Staff Akademik 2',
+            'email' => 'perpus2@utdi.ac.id',
+            'role' => User::ROLE_DIVISION_ADMIN,
+            'category_id' => $this->akademik->id,
+        ])->assertOk();
 
         $created->refresh();
         $this->assertSame($this->akademik->id, $created->category_id);
 
-        // Super admin cannot delete themselves, but can delete other accounts
-        $this->actingAs($superAdmin)
-            ->delete(route('admin.users.destroy', $superAdmin))
-            ->assertRedirect(route('admin.users.index'));
+        $this->deleteJson("/api/v1/admin/users/{$superAdmin->id}")
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('user');
         $this->assertDatabaseHas('users', ['id' => $superAdmin->id]);
 
-        $this->actingAs($superAdmin)
-            ->delete(route('admin.users.destroy', $created))
-            ->assertRedirect(route('admin.users.index'));
+        $this->deleteJson("/api/v1/admin/users/{$created->id}")->assertOk();
         $this->assertDatabaseMissing('users', ['id' => $created->id]);
     }
 }
